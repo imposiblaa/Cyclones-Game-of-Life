@@ -1,10 +1,24 @@
 `timescale 1ns / 1ps
-module VGA_Controller (clk_50, reset, VGA_R, VGA_G, VGA_B, VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS);
+module VGA_Controller (clk_50, reset, VGA_R, VGA_G, VGA_B, VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS,
+                       ddr3_address, ddr3_burstcount, ddr3_waitrequest, ddr3_readdata, ddr3_readdatavalid, ddr3_read,
+                       clk_74, fifo_usedw);
 
     output logic [7:0] VGA_R, VGA_G, VGA_B;
     output logic VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS;
     input logic clk_50, reset;
-    logic clk_74, locked;
+
+    output logic [27:0]     ddr3_address;
+    output logic [7:0]      ddr3_burstcount;
+    input  logic            ddr3_waitrequest;
+    input  logic [127:0]    ddr3_readdata;
+    input  logic            ddr3_readdatavalid;
+    output logic            ddr3_read;
+
+    output logic clk_74;
+
+    output logic [8:0] fifo_usedw;
+
+    logic locked;
 
     logic [$clog2(1650):0] hcount;
     logic [$clog2(750):0] vcount;
@@ -15,10 +29,8 @@ module VGA_Controller (clk_50, reset, VGA_R, VGA_G, VGA_B, VGA_CLK, VGA_SYNC_N, 
     assign reset_timer = ~locked | reset;
     VGA_Timing v_time (.clk_74, .reset(reset_timer), .hcount, .vcount, .VGA_CLK, .VGA_SYNC_N, .VGA_BLANK_N, .VGA_VS, .VGA_HS);
 
+    Framebuffer_Read fbr (.clk_74, .reset, .hcount, .vcount, .px_r(VGA_R), .px_g(VGA_G), .px_b(VGA_B), .ddr3_address, .ddr3_burstcount, .ddr3_waitrequest, .ddr3_readdata, .ddr3_readdatavalid, .ddr3_read, .fifo_usedw);
 
-    always @(posedge clk_74) begin
-        {VGA_R, VGA_G, VGA_B} <= {24{hcount[5] ^ vcount[5]}};
-    end
 
 endmodule
 

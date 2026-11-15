@@ -14,7 +14,9 @@ module Framebuffer_Read (
     input  logic [10:0]      vcount,
     output logic [7:0]      px_r,
     output logic [7:0]      px_g,
-    output logic [7:0]      px_b
+    output logic [7:0]      px_b,
+
+    output logic [8:0] fifo_usedw
 );
 
     parameter int width = 1280;
@@ -26,7 +28,6 @@ module Framebuffer_Read (
     logic fifo_full;
     logic fifo_sclr;
     logic [127:0] fifo_outdata;
-    logic [8:0] fifo_usedw;
 
     logic [3:0] px_index;
     logic [127:0] outreg;
@@ -56,6 +57,7 @@ module Framebuffer_Read (
             queue_read <= 0;
             read_in_progress <= 0;
             words_left <= 0;
+            fifo_sclr <= 1;
         end else begin
             if (fifo_usedw < 256 & ~read_in_progress & ~queue_read) begin
                 queue_read <= 1;
@@ -64,7 +66,7 @@ module Framebuffer_Read (
             if (queue_read) begin
                 ddr3_read <= 1;
                 ddr3_burstcount <= 64;
-                ddr3_address <= (next_v * 256) + (next_h / 5);
+                ddr3_address <= 512 + (next_v * 256) + (next_h / 5);
                 read_in_progress <= 1;
                 words_left <= 64;
 

@@ -44,14 +44,13 @@ module DE1_SoC (
 );
 
 
-	logic 			sdram0_clock_clk; 
+	logic           clk_74;
 	logic [27:0] 	sdram0_data_address; 
 	logic [7:0] 	sdram0_data_burstcount; 
 	logic 			sdram0_data_waitrequest; 
 	logic [127:0] 	sdram0_data_writedata; 
 	logic [15:0] 	sdram0_data_byteenable; 
 	logic 			sdram0_data_write; 
-	logic 			sdram1_clock_clk; 
 	logic [27:0] 	sdram1_data_address;
 	logic [7:0] 	sdram1_data_burstcount; 
 	logic 			sdram1_data_waitrequest; 
@@ -59,30 +58,38 @@ module DE1_SoC (
 	logic 			sdram1_data_readdatavalid; 
 	logic 			sdram1_data_read; 
 	logic 			hps_reset;
+
+	logic [8:0]     fifo_usedw;
 	// Default values, turns off the HEX displays
-	assign HEX0 = 7'b1111111;
-	assign HEX1 = 7'b1111111;
-	assign HEX2 = 7'b1111111;
-	assign HEX3 = 7'b1111111;
+	assign HEX0 = sdram1_data_address[6:0];
+	assign HEX1 = sdram1_data_address[13:7];
+	assign HEX2 = sdram1_data_address[20:14];
+	assign HEX3 = sdram1_data_address[27:21];
 	assign HEX4 = 7'b1111111;
-	assign HEX5 = 7'b1111111;
+	assign HEX5 = fifo_usedw[8:2];
+
+	assign LEDR[0] = SW[0];
+	assign LEDR[9] = sdram1_data_waitrequest;
+	assign LEDR[8] = sdram1_data_readdatavalid;
+	assign LEDR[7] = sdram1_data_read;
+	assign LEDR[6] = hps_reset;
 
 	soc_system hps (
-		.hps_0_f2h_sdram0_clock_clk			(sdram0_clock_clk),	
+		.hps_0_f2h_sdram0_clock_clk			(clk_74),	
 		.hps_0_f2h_sdram0_data_address		(sdram0_data_address),
 		.hps_0_f2h_sdram0_data_burstcount	(sdram0_data_burstcount),
 		.hps_0_f2h_sdram0_data_waitrequest	(sdram0_data_waitrequest),
 		.hps_0_f2h_sdram0_data_writedata	(sdram0_data_writedata),
 		.hps_0_f2h_sdram0_data_byteenable	(sdram0_data_byteenable),
 		.hps_0_f2h_sdram0_data_write		(sdram0_data_write),
-		.hps_0_f2h_sdram1_clock_clk			(sdram1_clock_clk),
+		.hps_0_f2h_sdram1_clock_clk			(clk_74),
 		.hps_0_f2h_sdram1_data_address		(sdram1_data_address),
 		.hps_0_f2h_sdram1_data_burstcount	(sdram1_data_burstcount),
 		.hps_0_f2h_sdram1_data_waitrequest	(sdram1_data_waitrequest),
 		.hps_0_f2h_sdram1_data_readdata		(sdram1_data_readdata),
 		.hps_0_f2h_sdram1_data_readdatavalid(sdram1_data_readdatavalid),
 		.hps_0_f2h_sdram1_data_read			(sdram1_data_read),
-		.hps_0_h2f_reset_reset_n			(reset_reset_n),
+		.hps_0_h2f_reset_reset_n			(hps_reset),
 		.hps_0_hps_io_hps_io_sdio_inst_CMD	(HPS_SD_CMD),   
 		.hps_0_hps_io_hps_io_sdio_inst_D0	(HPS_SD_DATA[0]),    
 		.hps_0_hps_io_hps_io_sdio_inst_D1	(HPS_SD_DATA[1]),    
@@ -125,7 +132,9 @@ module DE1_SoC (
 		.memory_oct_rzqin					(HPS_DDR3_RZQ)
 	);
 
-	VGA_Controller vga_driv (.clk_50(CLOCK_50), .reset(SW[0]), .VGA_R, .VGA_G, .VGA_B, .VGA_CLK, .VGA_SYNC_N, .VGA_BLANK_N, .VGA_VS, .VGA_HS);
+	VGA_Controller vga_driv (.clk_50(CLOCK_50), .reset(SW[0]), .VGA_R, .VGA_G, .VGA_B, .VGA_CLK, .VGA_SYNC_N, .VGA_BLANK_N, .VGA_VS, .VGA_HS, 
+	                         .ddr3_address(sdram1_data_address), .ddr3_burstcount(sdram1_data_burstcount), .ddr3_waitrequest(sdram1_data_waitrequest), 
+							 .ddr3_readdata(sdram1_data_readdata), .ddr3_readdatavalid(sdram1_data_readdatavalid), .ddr3_read(sdram1_data_read), .clk_74);
 endmodule
 
 
