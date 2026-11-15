@@ -4,6 +4,8 @@ work/
 quartus/db/
 quartus/incremental_db/
 quartus/output_files/
+quartus/hps_isw_handoff
+quartus/simulation
 simulation/libraries
 *.qws
 *.rpt
@@ -14,6 +16,7 @@ simulation/libraries
 *.pin
 *.sof
 *.pof
+*.rbf
 
 # Generated IP (keep .ip and .qsys)
 ip/**/synth/
