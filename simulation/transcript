@@ -40389,3 +40389,5 @@ run -all
 # [101649208] [DWR=000]:  Writing data 0000ff9c (0000ff9c/ffffffff) @ a000a6f (BRC=5/2/268 ) burst 7
 # Break key hit
 # Break at a source-protected location
+# End time: 01:49:06 on Nov 15,2026, Elapsed time: 12:29:43
+# Errors: 0, Warnings: 2836

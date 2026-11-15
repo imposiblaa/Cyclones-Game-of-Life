@@ -16,7 +16,7 @@ module VGA_Controller (clk_50, reset, VGA_R, VGA_G, VGA_B, VGA_CLK, VGA_SYNC_N, 
 
     output logic clk_74;
 
-    output logic [8:0] fifo_usedw;
+    output logic [7:0] fifo_usedw;
 
     logic locked;
 

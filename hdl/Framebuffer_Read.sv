@@ -16,7 +16,7 @@ module Framebuffer_Read (
     output logic [7:0]      px_g,
     output logic [7:0]      px_b,
 
-    output logic [8:0] fifo_usedw
+    output logic [7:0] fifo_usedw
 );
 
     parameter int width = 1280;
@@ -59,7 +59,7 @@ module Framebuffer_Read (
             words_left <= 0;
             fifo_sclr <= 1;
         end else begin
-            if (fifo_usedw < 256 & ~read_in_progress & ~queue_read) begin
+            if (fifo_usedw < 128 & ~read_in_progress & ~queue_read) begin
                 queue_read <= 1;
             end
 

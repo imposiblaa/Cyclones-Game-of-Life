@@ -59,14 +59,14 @@ module DE1_SoC (
 	logic 			sdram1_data_read; 
 	logic 			hps_reset;
 
-	logic [8:0]     fifo_usedw;
+	logic [7:0]     fifo_usedw;
 	// Default values, turns off the HEX displays
 	assign HEX0 = sdram1_data_address[6:0];
 	assign HEX1 = sdram1_data_address[13:7];
 	assign HEX2 = sdram1_data_address[20:14];
 	assign HEX3 = sdram1_data_address[27:21];
 	assign HEX4 = 7'b1111111;
-	assign HEX5 = fifo_usedw[8:2];
+	assign HEX5 = fifo_usedw[7:1];
 
 	assign LEDR[0] = SW[0];
 	assign LEDR[9] = sdram1_data_waitrequest;
