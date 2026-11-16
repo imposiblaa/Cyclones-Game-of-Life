@@ -1,5 +1,14 @@
 `timescale 1ns / 1ps
-module Framebuffer_Read (
+module Framebuffer_Read #(
+    parameter int WIDTH,
+    parameter int HEIGHT,
+    parameter int H_BLANK_END,
+    parameter int V_BLANK_END,
+
+    parameter int BURST_COUNT = 64,
+    parameter int HCOUNT_OFFSET = 1,
+    parameter int START_ADDR
+)(
     input  logic            clk_74,
     input  logic            reset,
 
@@ -10,18 +19,14 @@ module Framebuffer_Read (
     input  logic            ddr3_readdatavalid,
     output logic            ddr3_read,
 
-    input  logic [11:0]     hcount,
-    input  logic [10:0]      vcount,
+    input  logic [$clog2(H_BLANK_END):0] hcount,
+    input  logic [$clog2(V_BLANK_END):0] vcount,
     output logic [7:0]      px_r,
     output logic [7:0]      px_g,
     output logic [7:0]      px_b,
 
     output logic [7:0] fifo_usedw
 );
-
-    parameter int width = 1280;
-    parameter int height = 720;
-    parameter int hcount_offset = 1;
 
     logic fifo_rdreq;
     logic fifo_empty;
@@ -32,12 +37,12 @@ module Framebuffer_Read (
     logic [3:0] px_index;
     logic [127:0] outreg;
 
-    logic [11:0] next_h;
-    logic [10:0] next_v;
+    logic [$clog2(H_BLANK_END):0] next_h;
+    logic [$clog2(V_BLANK_END):0] next_v;
 
     logic queue_read;
     logic read_in_progress;
-    logic [7:0] words_left;
+    logic [$clog2(BURST_COUNT):0] words_left;
 
     FBLINE_FIFO lfifo (.clock(clk_74), .data(ddr3_readdata), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(ddr3_readdatavalid),
                        .empty(fifo_empty), .full(fifo_full), .q(fifo_outdata), .usedw(fifo_usedw));
@@ -65,19 +70,19 @@ module Framebuffer_Read (
 
             if (queue_read) begin
                 ddr3_read <= 1;
-                ddr3_burstcount <= 64;
-                ddr3_address <= 512 + (next_v * 256) + (next_h / 5);
+                ddr3_burstcount <= BURST_COUNT;
+                ddr3_address <= START_ADDR + (next_v * ((WIDTH + 5/2)/5)) + (next_h / 5);
                 read_in_progress <= 1;
-                words_left <= 64;
+                words_left <= BURST_COUNT;
 
-                if (next_h >= (width-320)) begin
-                    next_h <= next_h + 320 - width;
-                    if (next_v >= (height-1))
+                if (next_h >= (WIDTH-(BURST_COUNT * 5))) begin
+                    next_h <= next_h + (BURST_COUNT * 5) - WIDTH;
+                    if (next_v >= (HEIGHT-1))
                         next_v <= 0;
                     else
                         next_v <= next_v + 1;
                 end else
-                    next_h <= next_h + 320;
+                    next_h <= next_h + (BURST_COUNT * 5);
 
                 queue_read <= 0;
             end
@@ -93,7 +98,7 @@ module Framebuffer_Read (
                     read_in_progress <= 0;
             end
 
-            if ((hcount < 1280-hcount_offset | hcount >= 1649-hcount_offset) & vcount < 720) begin
+            if ((hcount < WIDTH-HCOUNT_OFFSET | hcount >= H_BLANK_END-1-HCOUNT_OFFSET) & vcount < HEIGHT) begin
                 outreg <= outreg >> 24;
                 fifo_rdreq <= 0;
                 px_index <= px_index - 1;
@@ -106,13 +111,13 @@ module Framebuffer_Read (
 
             end
 
-            if (hcount == 1279) begin
+            if (hcount == WIDTH - 1) begin
                 fifo_sclr <= 1;
                 px_index <= 0;
                 next_h <= 0;
                 fifo_rdreq <= 0;
 
-                if (vcount < 750)
+                if (vcount + 1 < V_BLANK_END)
                     next_v <= vcount + 1;
                 else
                     next_v <= 0;

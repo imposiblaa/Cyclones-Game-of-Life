@@ -1,11 +1,26 @@
 `timescale 1ns / 1ps
-module VGA_Timing (clk_74, reset, hcount, vcount, VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS);
+module VGA_Timing #(
+    parameter int WIDTH,
+    parameter int HEIGHT,
+
+    parameter int H_FRONTPORCH,
+    parameter int H_SYNC,
+    parameter int H_BACKPORCH, 
+
+    parameter int V_FRONTPORCH,
+    parameter int V_SYNC,
+    parameter int V_BACKPORCH
+) (clk_74, reset, hcount, vcount, VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS);
 
     output logic VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS;
     input logic clk_74, reset;
 
-    output logic [$clog2(1650):0] hcount;
-    output logic [$clog2(750):0] vcount;
+    output logic [$clog2(WIDTH+H_FRONTPORCH+H_SYNC+H_BACKPORCH):0] hcount;
+    output logic [$clog2(HEIGHT+V_FRONTPORCH+V_SYNC+V_BACKPORCH):0] vcount;
+
+
+
+
 
     assign VGA_SYNC_N = 1;
 
@@ -31,15 +46,15 @@ module VGA_Timing (clk_74, reset, hcount, vcount, VGA_CLK, VGA_SYNC_N, VGA_BLANK
         end else begin
             hcount <= hcount + 1;
 
-            h_active <= hcount < 1280;
-            hsync <= (hcount >= 1390) & (hcount < 1430);
+            h_active <= hcount < WIDTH;
+            hsync <= (hcount >= (WIDTH + H_FRONTPORCH)) & (hcount < (WIDTH + H_FRONTPORCH + H_SYNC));
 
-            v_active <= vcount < 720;
-            vsync <= (vcount >= 725) & (vcount < 730);
+            v_active <= vcount < HEIGHT;
+            vsync <= (vcount >= (HEIGHT + V_FRONTPORCH)) & (vcount < (HEIGHT + V_FRONTPORCH + V_SYNC));
 
-            if (hcount >= 1649) begin
+            if (hcount >= (WIDTH + H_FRONTPORCH + H_SYNC + H_BACKPORCH - 1)) begin
                 hcount <= 0;
-                if (vcount >= 749)
+                if (vcount >= (HEIGHT + V_FRONTPORCH + V_SYNC + V_BACKPORCH - 1))
                     vcount <= 0;
                 else 
                     vcount <= vcount + 1;
