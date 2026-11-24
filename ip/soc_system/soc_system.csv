@@ -1,12 +1,12 @@
-# system info soc_system on 2026.11.10.19:54:13
+# system info soc_system on 2026.11.23.17:03:20
 system_info:
 name,value
 DEVICE,5CSEMA5F31C6
 DEVICE_FAMILY,Cyclone V
-GENERATION_ID,1794369106
+GENERATION_ID,1795482034
 #
 #
-# Files generated for soc_system on 2026.11.10.19:54:13
+# Files generated for soc_system on 2026.11.23.17:03:20
 files:
 filepath,kind,attributes,module,is_top
 simulation/soc_system.v,VERILOG,,soc_system,true

@@ -92,7 +92,7 @@
 # within the Quartus project, and generate a unified
 # script which supports all the Altera IP within the design.
 # ----------------------------------------
-# ACDS 17.0 595 win32 2026.11.10.19:54:19
+# ACDS 17.0 595 win32 2026.11.23.17:03:26
 
 # ----------------------------------------
 # Initialize variables
