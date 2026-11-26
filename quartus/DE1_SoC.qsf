@@ -674,7 +674,6 @@ set_global_assignment -name SIP_FILE ../ip/CLOCK74_PLL.sip
 set_global_assignment -name SYSTEMVERILOG_FILE ../hdl/VGA_Controller.sv
 set_global_assignment -name SDC_FILE ../DE1_SoC.sdc
 set_global_assignment -name SYSTEMVERILOG_FILE ../hdl/VGA_Timing.sv
-set_global_assignment -name TCL_SCRIPT_FILE ../ip/soc_system/synthesis/submodules/hps_sdram_p0_pin_assignments.tcl
 set_global_assignment -name QIP_FILE ../ip/FBLINE_FIFO.qip
 set_global_assignment -name QIP_FILE ../ip/soc_system/synthesis/soc_system.qip
 set_instance_assignment -name INPUT_TERMINATION "PARALLEL 50 OHM WITH CALIBRATION" -to HPS_DDR3_DQ[0] -tag __hps_sdram_p0

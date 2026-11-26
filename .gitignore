@@ -6,6 +6,7 @@ quartus/incremental_db/
 quartus/output_files/
 quartus/hps_isw_handoff
 quartus/simulation
+simulation/wlf*
 simulation/libraries
 *.qws
 *.rpt
