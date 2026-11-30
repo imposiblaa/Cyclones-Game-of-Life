@@ -135,6 +135,7 @@ module DE1_SoC (
 	VGA_Controller vga_driv (.clk_50(CLOCK_50), .reset(SW[0]), .VGA_R, .VGA_G, .VGA_B, .VGA_CLK, .VGA_SYNC_N, .VGA_BLANK_N, .VGA_VS, .VGA_HS, 
 	                         .ddr3_address(sdram1_data_address), .ddr3_burstcount(sdram1_data_burstcount), .ddr3_waitrequest(sdram1_data_waitrequest), 
 							 .ddr3_readdata(sdram1_data_readdata), .ddr3_readdatavalid(sdram1_data_readdatavalid), .ddr3_read(sdram1_data_read), .clk_74);
+
 endmodule
 
 

@@ -2,10 +2,12 @@ onerror {resume}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate /CGL_board_testbench/clk
 add wave -noupdate /CGL_board_testbench/we
+add wave -noupdate /CGL_board_testbench/wx
+add wave -noupdate /CGL_board_testbench/wy
+add wave -noupdate /CGL_board_testbench/rx
+add wave -noupdate /CGL_board_testbench/ry
 add wave -noupdate /CGL_board_testbench/in
 add wave -noupdate /CGL_board_testbench/out
-add wave -noupdate /CGL_board_testbench/x
-add wave -noupdate /CGL_board_testbench/y
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0
