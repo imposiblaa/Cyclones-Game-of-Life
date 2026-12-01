@@ -17,36 +17,40 @@ module CGL_updater #(
 );
 
     logic [BUS_WIDTH+1:0] cell_buffer [3];
-    logic                 first_cycle;
+    logic [1:0]           buffer_lev;
 
 
 
     always_ff @(posedge clk) begin
 
         if (reset) begin
-            rx <= 1;
-            ry <= 0;
-            wx <= 1;
-            wy <= -2;
-            first_cycle <= 1;
+            rx <= 0;
+            ry <= -1;
+            wx <= 0;
+            wy <= -3;
+            buffer_lev <= 0;
         end else begin
-            first_cycle <= 0;
+            if (buffer_lev < 2'b11) buffer_lev <= buffer_lev + 2'b01;
+
             cell_buffer[0] <= cell_buffer[1];
             cell_buffer[1] <= cell_buffer[2];
             ry <= ry+1;
             wy <= wy+1;
+
+            if (wy >= HEIGHT - 1 & buffer_lev >= 2'b11) begin
+                rx <= rx + BUS_WIDTH;
+                wx <= wx + BUS_WIDTH;
+                ry <= -1;
+                wy <= -3;
+                buffer_lev <= 0;
+            end
         end
     end
 
     assign cell_buffer[2] = board_out;
 
     // Write when we aren't at the top or bottom row of the board
-    assign we = (wy > 0) & (wy < HEIGHT-1) & ~first_cycle;
-
-
-    // Cells at edges of current line cannot be calculated because not all neighbors are in cell_buffer (pass through original values)
-    // assign board_in[0] = cell_buffer[1][0];
-    // assign board_in[BUS_WIDTH-1] = cell_buffer[1][BUS_WIDTH-1];
+    assign we = (wy > 0) & (wy < HEIGHT-1) & (buffer_lev > 2'b01);
 
     // Create a new cell state calculator for each calculable cell in current buffer
     genvar i;
@@ -123,9 +127,9 @@ module CGL_updater_testbench ();
         test_out <= 8'b0010; test_wx <= 0; test_wy <= 6; @(posedge clk);
         test_out <= 8'b0000; test_wx <= 0; test_wy <= 7; @(posedge clk);
         test_out <= 8'b0000; test_wx <= 4; test_wy <= 0; @(posedge clk);
-        test_out <= 8'b0000; test_wx <= 4; test_wy <= 1; @(posedge clk);
-        test_out <= 8'b0000; test_wx <= 4; test_wy <= 2; @(posedge clk);
-        test_out <= 8'b0000; test_wx <= 4; test_wy <= 3; @(posedge clk);
+        test_out <= 8'b0010; test_wx <= 4; test_wy <= 1; @(posedge clk);
+        test_out <= 8'b0010; test_wx <= 4; test_wy <= 2; @(posedge clk);
+        test_out <= 8'b0010; test_wx <= 4; test_wy <= 3; @(posedge clk);
         test_out <= 8'b0000; test_wx <= 4; test_wy <= 4; @(posedge clk);
         test_out <= 8'b0000; test_wx <= 4; test_wy <= 5; @(posedge clk);
         test_out <= 8'b0100; test_wx <= 4; test_wy <= 6; @(posedge clk);
@@ -134,7 +138,7 @@ module CGL_updater_testbench ();
         @(posedge clk);
 
         reset <= 0; mxctl <= 0; @(posedge clk);
-        repeat(16) @(posedge clk);
+        repeat(45) @(posedge clk);
 
         $stop;
     end
