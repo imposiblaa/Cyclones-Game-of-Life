@@ -28,8 +28,26 @@ add wave -noupdate -radix unsigned /CGL_updater_testbench/updater_ry
 add wave -noupdate -expand /CGL_updater_testbench/dut/cell_buffer
 add wave -noupdate -divider Memory
 add wave -noupdate -expand /CGL_updater_testbench/board/mem
+add wave -noupdate /CGL_updater_testbench/board/WIDTH
+add wave -noupdate /CGL_updater_testbench/board/HEIGHT
+add wave -noupdate -divider LCache
+add wave -noupdate /CGL_updater_testbench/board/ec_left/WIDTH
+add wave -noupdate /CGL_updater_testbench/board/ec_left/c0
+add wave -noupdate /CGL_updater_testbench/board/ec_left/c1
+add wave -noupdate /CGL_updater_testbench/board/ec_left/wx
+add wave -noupdate /CGL_updater_testbench/board/ec_left/wy
+add wave -noupdate /CGL_updater_testbench/board/ec_left/rx
+add wave -noupdate /CGL_updater_testbench/board/ec_left/ry
+add wave -noupdate -divider RCache
+add wave -noupdate /CGL_updater_testbench/board/ec_right/WIDTH
+add wave -noupdate /CGL_updater_testbench/board/ec_right/c0
+add wave -noupdate /CGL_updater_testbench/board/ec_right/c1
+add wave -noupdate /CGL_updater_testbench/board/ec_right/wx
+add wave -noupdate /CGL_updater_testbench/board/ec_right/wy
+add wave -noupdate /CGL_updater_testbench/board/ec_right/rx
+add wave -noupdate /CGL_updater_testbench/board/ec_right/ry
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {119 ps} 0}
+WaveRestoreCursors {{Cursor 1} {14 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100

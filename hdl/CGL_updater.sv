@@ -7,7 +7,7 @@ module CGL_updater #(
 ) (
     input  logic clk,
     input  logic reset,
-    input  logic [BUS_WIDTH-1:0] board_out,
+    input  logic [BUS_WIDTH+1:0] board_out,
     output logic [BUS_WIDTH-1:0] board_in,
     output logic we,
     output logic [X_WIDTH-1:0] wx,
@@ -16,7 +16,7 @@ module CGL_updater #(
     output logic [Y_WIDTH-1:0] ry
 );
 
-    logic [BUS_WIDTH-1:0] cell_buffer [3];
+    logic [BUS_WIDTH+1:0] cell_buffer [3];
     logic                 first_cycle;
 
 
@@ -45,15 +45,15 @@ module CGL_updater #(
 
 
     // Cells at edges of current line cannot be calculated because not all neighbors are in cell_buffer (pass through original values)
-    assign board_in[0] = cell_buffer[1][0];
-    assign board_in[BUS_WIDTH-1] = cell_buffer[1][BUS_WIDTH-1];
+    // assign board_in[0] = cell_buffer[1][0];
+    // assign board_in[BUS_WIDTH-1] = cell_buffer[1][BUS_WIDTH-1];
 
     // Create a new cell state calculator for each calculable cell in current buffer
     genvar i;
     generate
-        for (i=1; i<(BUS_WIDTH-1); i++) begin : state_calcs
+        for (i=1; i<(BUS_WIDTH+1); i++) begin : state_calcs
             cell_next_state cns (
-                .out(board_in[i]),
+                .out(board_in[i-1]),
                 .cur(cell_buffer[1][i]),
                 .neighbors({cell_buffer[0][i+1:i-1], cell_buffer[1][i-1], cell_buffer[1][i+1], cell_buffer[2][i+1:i-1]})
             );
@@ -68,22 +68,22 @@ module CGL_updater_testbench ();
     logic clk;
     logic reset;
 
-    logic [7:0] board_out;
-    logic [7:0] board_in;
+    logic [5:0] board_out;
+    logic [3:0] board_in;
     logic we;
     logic [2:0] wx;
     logic [2:0] wy;
     logic [2:0] rx;
     logic [2:0] ry;
 
-    logic [7:0] updater_out;
+    logic [3:0] updater_out;
     logic       updater_we;
     logic [2:0] updater_wx;
     logic [2:0] updater_wy;
     logic [2:0] updater_rx;
     logic [2:0] updater_ry;
 
-    logic [7:0] test_out;
+    logic [3:0] test_out;
     logic       test_we;
     logic [2:0] test_wx;
     logic [2:0] test_wy;
@@ -97,16 +97,16 @@ module CGL_updater_testbench ();
         forever #5 clk <= ~clk;
     end
 
-    mux2_1 #(.WIDTH(21)) mx (
+    mux2_1 #(.WIDTH(17)) mx (
         .out({board_in, we, wx, wy, rx, ry}), 
         .in0({updater_out, updater_we, updater_wx, updater_wy, updater_rx, updater_ry}), 
         .in1({test_out, test_we, test_wx, test_wy, test_rx, test_ry}),
         .control(mxctl)
     );
 
-    CGL_updater #(.WIDTH(8), .HEIGHT(8)) dut (.clk, .reset, .we(updater_we), .wx(updater_wx), .wy(updater_wy), .rx(updater_rx), .ry(updater_ry), .board_out, .board_in(updater_out));
+    CGL_updater #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4)) dut (.clk, .reset, .we(updater_we), .wx(updater_wx), .wy(updater_wy), .rx(updater_rx), .ry(updater_ry), .board_out, .board_in(updater_out));
 
-    CGL_board #(.WIDTH(8), .HEIGHT(8)) board (.clk, .we, .out(board_out), .in(board_in), .wx, .wy, .rx, .ry);
+    CGL_board #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4)) board (.clk, .we, .out(board_out), .in(board_in), .wx, .wy, .rx, .ry, .cache_sel(mxctl));
 
     initial begin
         @(posedge clk);
@@ -114,14 +114,22 @@ module CGL_updater_testbench ();
         reset <= 1; @(posedge clk);
 
         test_we <= 1; mxctl <= 1;
-        test_out <= 8'b00000000; test_wx <= 0; test_wy <= 0; @(posedge clk);
-        test_out <= 8'b01010000; test_wx <= 0; test_wy <= 1; @(posedge clk);
-        test_out <= 8'b00100000; test_wx <= 0; test_wy <= 2; @(posedge clk);
-        test_out <= 8'b00000000; test_wx <= 0; test_wy <= 3; @(posedge clk);
-        test_out <= 8'b00000000; test_wx <= 0; test_wy <= 4; @(posedge clk);
-        test_out <= 8'b01100000; test_wx <= 0; test_wy <= 5; @(posedge clk);
-        test_out <= 8'b00100100; test_wx <= 0; test_wy <= 6; @(posedge clk);
-        test_out <= 8'b00000000; test_wx <= 0; test_wy <= 7; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 0; test_wy <= 0; @(posedge clk);
+        test_out <= 8'b0101; test_wx <= 0; test_wy <= 1; @(posedge clk);
+        test_out <= 8'b0010; test_wx <= 0; test_wy <= 2; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 0; test_wy <= 3; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 0; test_wy <= 4; @(posedge clk);
+        test_out <= 8'b0110; test_wx <= 0; test_wy <= 5; @(posedge clk);
+        test_out <= 8'b0010; test_wx <= 0; test_wy <= 6; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 0; test_wy <= 7; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 0; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 1; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 2; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 3; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 4; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 5; @(posedge clk);
+        test_out <= 8'b0100; test_wx <= 4; test_wy <= 6; @(posedge clk);
+        test_out <= 8'b0000; test_wx <= 4; test_wy <= 7; @(posedge clk);
 
         @(posedge clk);
 
