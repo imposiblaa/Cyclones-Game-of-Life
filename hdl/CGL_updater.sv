@@ -13,7 +13,8 @@ module CGL_updater #(
     output logic [X_WIDTH-1:0] wx,
     output logic [Y_WIDTH-1:0] wy,
     output logic [X_WIDTH-1:0] rx,
-    output logic [Y_WIDTH-1:0] ry
+    output logic [Y_WIDTH-1:0] ry,
+    output logic               complete
 );
 
     logic [BUS_WIDTH+1:0] cell_buffer [3];
@@ -29,7 +30,8 @@ module CGL_updater #(
             wx <= 0;
             wy <= -3;
             buffer_lev <= 0;
-        end else begin
+            complete <= 0;
+        end else if (~complete) begin
             if (buffer_lev < 2'b11) buffer_lev <= buffer_lev + 2'b01;
 
             cell_buffer[0] <= cell_buffer[1];
@@ -43,6 +45,8 @@ module CGL_updater #(
                 ry <= -1;
                 wy <= -3;
                 buffer_lev <= 0;
+
+                if (rx + BUS_WIDTH < rx) complete <= 1;
             end
         end
     end
