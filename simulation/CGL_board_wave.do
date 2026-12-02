@@ -8,7 +8,7 @@ add wave -noupdate /CGL_board_testbench/rx
 add wave -noupdate /CGL_board_testbench/ry
 add wave -noupdate /CGL_board_testbench/in
 add wave -noupdate /CGL_board_testbench/out
-add wave -noupdate /CGL_board_testbench/cache_sel
+add wave -noupdate /CGL_board_testbench/full_out
 add wave -noupdate -divider LCache
 add wave -noupdate /CGL_board_testbench/dut/ec_left/c0
 add wave -noupdate /CGL_board_testbench/dut/ec_left/c1

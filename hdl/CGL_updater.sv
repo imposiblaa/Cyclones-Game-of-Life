@@ -50,7 +50,7 @@ module CGL_updater #(
     assign cell_buffer[2] = board_out;
 
     // Write when we aren't at the top or bottom row of the board
-    assign we = (wy > 0) & (wy < HEIGHT-1) & (buffer_lev > 2'b01);
+    assign we = (wy >= 0) & (wy <= HEIGHT-1) & (buffer_lev > 2'b10);
 
     // Create a new cell state calculator for each calculable cell in current buffer
     genvar i;
@@ -95,6 +95,7 @@ module CGL_updater_testbench ();
     logic [2:0] test_ry;
 
     logic mxctl;
+    logic sel;
 
     initial begin
         clk = 0;
@@ -110,14 +111,14 @@ module CGL_updater_testbench ();
 
     CGL_updater #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4)) dut (.clk, .reset, .we(updater_we), .wx(updater_wx), .wy(updater_wy), .rx(updater_rx), .ry(updater_ry), .board_out, .board_in(updater_out));
 
-    CGL_board #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4)) board (.clk, .we, .out(board_out), .in(board_in), .wx, .wy, .rx, .ry, .cache_sel(mxctl));
+    CGL_board #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4)) board (.clk, .we, .out(board_out), .in(board_in), .wx, .wy, .rx, .ry, .sel);
 
     initial begin
         @(posedge clk);
 
         reset <= 1; @(posedge clk);
 
-        test_we <= 1; mxctl <= 1;
+        test_we <= 1; mxctl <= 1; sel <= 1;
         test_out <= 8'b0000; test_wx <= 0; test_wy <= 0; @(posedge clk);
         test_out <= 8'b0101; test_wx <= 0; test_wy <= 1; @(posedge clk);
         test_out <= 8'b0010; test_wx <= 0; test_wy <= 2; @(posedge clk);
@@ -137,8 +138,9 @@ module CGL_updater_testbench ();
 
         @(posedge clk);
 
-        reset <= 0; mxctl <= 0; @(posedge clk);
-        repeat(45) @(posedge clk);
+        reset <= 0; mxctl <= 0; sel <= 0; @(posedge clk);
+        repeat(21) @(posedge clk);
+        sel <= 1; repeat(24) @(posedge clk);
 
         $stop;
     end

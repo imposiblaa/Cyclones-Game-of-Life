@@ -3,6 +3,7 @@ quietly WaveActivateNextPane {} 0
 add wave -noupdate /CGL_updater_testbench/clk
 add wave -noupdate /CGL_updater_testbench/reset
 add wave -noupdate /CGL_updater_testbench/mxctl
+add wave -noupdate /CGL_updater_testbench/sel
 add wave -noupdate -divider {Post Mux}
 add wave -noupdate /CGL_updater_testbench/board_out
 add wave -noupdate /CGL_updater_testbench/board_in
@@ -27,9 +28,10 @@ add wave -noupdate -radix unsigned /CGL_updater_testbench/updater_rx
 add wave -noupdate -radix unsigned /CGL_updater_testbench/updater_ry
 add wave -noupdate -expand /CGL_updater_testbench/dut/cell_buffer
 add wave -noupdate -divider Memory
-add wave -noupdate -expand /CGL_updater_testbench/board/mem
 add wave -noupdate /CGL_updater_testbench/board/WIDTH
 add wave -noupdate /CGL_updater_testbench/board/HEIGHT
+add wave -noupdate /CGL_updater_testbench/board/mem0
+add wave -noupdate /CGL_updater_testbench/board/mem1
 add wave -noupdate -divider LCache
 add wave -noupdate /CGL_updater_testbench/board/ec_left/WIDTH
 add wave -noupdate /CGL_updater_testbench/board/ec_left/c0
@@ -47,7 +49,7 @@ add wave -noupdate /CGL_updater_testbench/board/ec_right/wy
 add wave -noupdate /CGL_updater_testbench/board/ec_right/rx
 add wave -noupdate /CGL_updater_testbench/board/ec_right/ry
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {14 ps} 0}
+WaveRestoreCursors {{Cursor 1} {48 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -63,4 +65,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {289 ps}
+WaveRestoreZoom {0 ps} {677 ps}
