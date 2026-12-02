@@ -5,7 +5,14 @@ module CGL_controller #(
     parameter int PARALLELISM = 8
 ) (
     input  logic clk,
-    input  logic reset
+    input  logic reset,
+
+    input  logic run_setup,
+    input  logic cursor_left,
+    input  logic cursor_right,
+    input  logic cursor_up,
+    input  logic cursor_down,
+    input  logic cell_toggle
 );
     typedef enum logic [1:0] {
         SETUP    = 2'b00,
@@ -35,7 +42,16 @@ module CGL_controller #(
     logic updater_complete;
     logic updater_reset;
 
-    CGL_board board (
+
+    logic setup_reset;
+    logic [$clog2(WIDTH)-1:0] cx;
+    logic [$clog2(HEIGHT)-1:0] cy;
+
+    logic [PARALLELISM-1:0] setup_in;
+    logic [PARALLELISM-1:0] setup_out;
+    logic                 setup_we;
+
+    CGL_board #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) board (
         .clk,
         .out(board_out),
         .full_out(board_full_out),
@@ -48,9 +64,9 @@ module CGL_controller #(
         .sel(board_sel)
     );
 
-    CGL_updater updater(
+    CGL_updater #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) updater(
         .clk, 
-        .reset(reset | updater_reset), 
+        .reset(updater_reset), 
         .board_in(updater_out), 
         .board_out, 
         .updater_we, 
@@ -59,6 +75,21 @@ module CGL_controller #(
         .updater_rx, 
         .updater_ry, 
         .updater_complete
+    );
+
+    CGL_setup #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) setup (
+        .clk,
+        .reset(setup_reset),
+        .left(cursor_left),
+        .right(cursor_right),
+        .up(cursor_up),
+        .down(cursor_down),
+        .toggle(cell_toggle),
+        .cx,
+        .cy,
+        .board_out(setup_in),
+        .board_in(setup_out),
+        .board_we(setup_we)
     );
 
     always_ff @(posedge clk) begin
@@ -72,9 +103,10 @@ module CGL_controller #(
     end
 
     always_comb begin
+        setup_reset = reset; // Keeping the separate just in case
+        updater_reset = reset | state == UPDATE;
         case (state)
             UPDATE: begin
-                updater_reset = 0;
                 board_in = updater_out;
                 board_we = updater_we;
                 board_wx = updater_wx;
@@ -86,11 +118,29 @@ module CGL_controller #(
                     ns = FB_WRITE;
                 else 
                     ns = UPDATE;
+
+                if (run_setup) ns = SETUP;
+            end
+
+            SETUP: begin
+                board_in = setup_out;
+                board_we = setup_we;
+                board_wx = cx;
+                board_wy = cy;
+                board_rx = cx;
+                board_ry = cy;
+
+                if (setup_we)
+                    ns = FB_WRITE;
+                else
+                    ns = SETUP;
             end
 
             default: begin
-                updater_reset = 1;
-                ns = UPDATE;
+                if (run_setup) 
+                    ns = SETUP;
+                else
+                    ns = UPDATE;
 
                 // temporary
                 board_in = updater_out;
