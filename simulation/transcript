@@ -1,15 +1,18 @@
 # Reading C:/intelFPGA/17.0/modelsim_ase/tcl/vsim/pref.tcl
-do runsim.do
-# DE1_SoC
-# DE1_SoC_testbench
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:42 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:31:19 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -27,279 +30,69 @@ do runsim.do
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:14:42 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:31:19 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:42 on Dec 01,2026
+# Start time: 21:31:19 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:14:42 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:31:19 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:42 on Dec 01,2026
+# Start time: 21:31:19 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:14:42 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:31:19 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vsim -voptargs=""+acc"" -t 1ps -lib work DE1_SoC_testbench 
-# Start time: 17:14:43 on Dec 01,2026
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:31:20 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.DE1_SoC_testbench
-# Loading work.DE1_SoC
-# Loading work.soc_system
-# ** Error: (vsim-3033) ../ip/soc_system/simulation/soc_system.v(67): Instantiation of 'soc_system_hps_0' failed. The design unit was not found.
-#    Time: 0 ps  Iteration: 0  Instance: /DE1_SoC_testbench/dut/hps File: ../ip/soc_system/simulation/soc_system.v
-#         Searched libraries:
-#             C:/Quartus/ECE271Local/Game_of_life/simulation/libraries/work
-# Loading work.VGA_Controller
-# Loading work.CLOCK74_PLL
-# Loading work.VGA_Timing
-# Loading work.Framebuffer_Read
-# Loading work.FBLINE_FIFO
-# ** Error: (vsim-3033) ../ip/FBLINE_FIFO.v(70): Instantiation of 'scfifo' failed. The design unit was not found.
-#    Time: 0 ps  Iteration: 0  Instance: /DE1_SoC_testbench/dut/vga_driv/fbr/lfifo File: ../ip/FBLINE_FIFO.v
-#         Searched libraries:
-#             C:/Quartus/ECE271Local/Game_of_life/simulation/libraries/work
-# Error loading design
-# Error: Error loading design
-#        Pausing macro execution
-# MACRO ./runsim.do PAUSED at line 35
-do runsim.do CGL_board
-# CGL_board
-# CGL_board_testbench
-# else statement
-# ** Warning: (vlib-34) Library already exists at "work".
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:51 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
-# -- Compiling module CGL_board
-# -- Compiling module CGL_board_testbench
-# -- Compiling module CGL_controller
-# -- Compiling module CGL_updater
-# -- Compiling module CGL_updater_testbench
-# -- Compiling module DE1_SoC
-# -- Compiling module DE1_SoC_testbench
-# -- Compiling module Framebuffer_Read
-# -- Compiling module Framebuffer_Read_testbench
-# -- Compiling module VGA_Controller
-# -- Compiling module VGA_Controller_testbench
-# -- Compiling module VGA_Timing
-# -- Compiling module VGA_Timing_testbench
-# -- Compiling module cell_next_state
-# -- Compiling module cell_next_state_testbench
-# -- Compiling module edge_cache
-# -- Compiling module mux2_1
-# 
-# Top level modules:
-# 	CGL_board_testbench
-# 	CGL_controller
-# 	CGL_updater_testbench
-# 	DE1_SoC_testbench
-# 	Framebuffer_Read_testbench
-# 	VGA_Controller_testbench
-# 	VGA_Timing_testbench
-# 	cell_next_state_testbench
-# End time: 17:14:51 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:51 on Dec 01,2026
-# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
-# -- Compiling module FBLINE_FIFO
-# 
-# Top level modules:
-# 	FBLINE_FIFO
-# End time: 17:14:51 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:14:51 on Dec 01,2026
-# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
-# -- Compiling module CLOCK74_PLL
-# 
-# Top level modules:
-# 	CLOCK74_PLL
-# End time: 17:14:51 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_board_testbench 
-# Start time: 17:14:43 on Dec 01,2026
-# Loading sv_std.std
-# Loading work.CGL_board_testbench
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
-# ** Error (suppressible): (vsim-12027) ../hdl/CGL_board.sv(75): Array connection type 'reg[5:0]$[0:1]' is incompatible with 'reg[3:0]' for  port (full_out):  Can't mix packed and unpacked types.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_board_testbench/dut File: ../hdl/CGL_board.sv
-# ** Error: (vsim-3063) ../hdl/CGL_board.sv(75): Port 'cache_sel' not found in the connected module (10th connection).
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_board_testbench/dut File: ../hdl/CGL_board.sv
-# Error loading design
-# Error: Error loading design
-#        Pausing macro execution
-# MACRO ./runsim.do PAUSED at line 35
-do runsim.do CGL_board
-# CGL_board
-# CGL_board_testbench
-# else statement
-# ** Warning: (vlib-34) Library already exists at "work".
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:21 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
-# -- Compiling module CGL_board
-# -- Compiling module CGL_board_testbench
-# -- Compiling module CGL_controller
-# -- Compiling module CGL_updater
-# -- Compiling module CGL_updater_testbench
-# -- Compiling module DE1_SoC
-# -- Compiling module DE1_SoC_testbench
-# -- Compiling module Framebuffer_Read
-# -- Compiling module Framebuffer_Read_testbench
-# -- Compiling module VGA_Controller
-# -- Compiling module VGA_Controller_testbench
-# -- Compiling module VGA_Timing
-# -- Compiling module VGA_Timing_testbench
-# -- Compiling module cell_next_state
-# -- Compiling module cell_next_state_testbench
-# -- Compiling module edge_cache
-# -- Compiling module mux2_1
-# 
-# Top level modules:
-# 	CGL_board_testbench
-# 	CGL_controller
-# 	CGL_updater_testbench
-# 	DE1_SoC_testbench
-# 	Framebuffer_Read_testbench
-# 	VGA_Controller_testbench
-# 	VGA_Timing_testbench
-# 	cell_next_state_testbench
-# End time: 17:15:21 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:21 on Dec 01,2026
-# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
-# -- Compiling module FBLINE_FIFO
-# 
-# Top level modules:
-# 	FBLINE_FIFO
-# End time: 17:15:21 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:21 on Dec 01,2026
-# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
-# -- Compiling module CLOCK74_PLL
-# 
-# Top level modules:
-# 	CLOCK74_PLL
-# End time: 17:15:21 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_board_testbench 
-# Start time: 17:14:43 on Dec 01,2026
-# Loading sv_std.std
-# Loading work.CGL_board_testbench
-# Loading work.CGL_board
-# Loading work.edge_cache
-# ** Error: (vsim-3063) ../hdl/CGL_board.sv(75): Port 'cache_sel' not found in the connected module (10th connection).
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_board_testbench/dut File: ../hdl/CGL_board.sv
-# Error loading design
-# Error: Error loading design
-#        Pausing macro execution
-# MACRO ./runsim.do PAUSED at line 35
-do runsim.do CGL_board
-# CGL_board
-# CGL_board_testbench
-# else statement
-# ** Warning: (vlib-34) Library already exists at "work".
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:54 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
-# -- Compiling module CGL_board
-# -- Compiling module CGL_board_testbench
-# -- Compiling module CGL_controller
-# -- Compiling module CGL_updater
-# -- Compiling module CGL_updater_testbench
-# -- Compiling module DE1_SoC
-# -- Compiling module DE1_SoC_testbench
-# -- Compiling module Framebuffer_Read
-# -- Compiling module Framebuffer_Read_testbench
-# -- Compiling module VGA_Controller
-# -- Compiling module VGA_Controller_testbench
-# -- Compiling module VGA_Timing
-# -- Compiling module VGA_Timing_testbench
-# -- Compiling module cell_next_state
-# -- Compiling module cell_next_state_testbench
-# -- Compiling module edge_cache
-# -- Compiling module mux2_1
-# 
-# Top level modules:
-# 	CGL_board_testbench
-# 	CGL_controller
-# 	CGL_updater_testbench
-# 	DE1_SoC_testbench
-# 	Framebuffer_Read_testbench
-# 	VGA_Controller_testbench
-# 	VGA_Timing_testbench
-# 	cell_next_state_testbench
-# End time: 17:15:54 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:54 on Dec 01,2026
-# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
-# -- Compiling module FBLINE_FIFO
-# 
-# Top level modules:
-# 	FBLINE_FIFO
-# End time: 17:15:54 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:15:54 on Dec 01,2026
-# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
-# -- Compiling module CLOCK74_PLL
-# 
-# Top level modules:
-# 	CLOCK74_PLL
-# End time: 17:15:54 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_board_testbench 
-# Start time: 17:14:43 on Dec 01,2026
-# Loading sv_std.std
-# Loading work.CGL_board_testbench
-# Loading work.CGL_board
-# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftvsa8ze".
+#           Attempting to use alternate WLF file "./wlfts3ky9e".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftvsa8ze
-# ** Error: (vish-4014) No objects found matching '/CGL_board_testbench/cache_sel'.
-# Executing ONERROR command at macro ./CGL_board_wave.do line 11
+#           Using alternate file: ./wlfts3ky9e
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_board.sv(105)
-#    Time: 265 ps  Iteration: 1  Instance: /CGL_board_testbench
-# Break in Module CGL_board_testbench at ../hdl/CGL_board.sv line 105
-add wave -position 8  sim:/CGL_board_testbench/full_out
-write format wave -window .main_pane.wave.interior.cs.body.pw.wf C:/Quartus/ECE271Local/Game_of_life/simulation/CGL_board_wave.do
-do runsim.do CGL_board
-# CGL_board
-# CGL_board_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(257)
+#    Time: 5385 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 257
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:16:36 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:32:42 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -317,139 +110,71 @@ do runsim.do CGL_board
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:16:36 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:32:43 on Dec 02,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:16:36 on Dec 01,2026
+# Start time: 21:32:43 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:16:36 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:32:43 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:16:36 on Dec 01,2026
+# Start time: 21:32:43 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:16:36 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:32:43 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:16:37 on Dec 01,2026, Elapsed time: 0:01:54
-# Errors: 8, Warnings: 2
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_board_testbench 
-# Start time: 17:16:37 on Dec 01,2026
-# Loading sv_std.std
-# Loading work.CGL_board_testbench
-# Loading work.CGL_board
-# Loading work.edge_cache
-# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
-#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftdi90jz".
-# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftdi90jz
-# .main_pane.wave.interior.cs.body.pw.wf
-# .main_pane.structure.interior.cs.body.struct
-# .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_board.sv(105)
-#    Time: 265 ps  Iteration: 1  Instance: /CGL_board_testbench
-# Break in Module CGL_board_testbench at ../hdl/CGL_board.sv line 105
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
-# else statement
-# ** Warning: (vlib-34) Library already exists at "work".
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:19 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
-# -- Compiling module CGL_board
-# -- Compiling module CGL_board_testbench
-# -- Compiling module CGL_controller
-# -- Compiling module CGL_updater
-# -- Compiling module CGL_updater_testbench
-# -- Compiling module DE1_SoC
-# -- Compiling module DE1_SoC_testbench
-# -- Compiling module Framebuffer_Read
-# -- Compiling module Framebuffer_Read_testbench
-# -- Compiling module VGA_Controller
-# -- Compiling module VGA_Controller_testbench
-# -- Compiling module VGA_Timing
-# -- Compiling module VGA_Timing_testbench
-# -- Compiling module cell_next_state
-# -- Compiling module cell_next_state_testbench
-# -- Compiling module edge_cache
-# -- Compiling module mux2_1
-# 
-# Top level modules:
-# 	CGL_board_testbench
-# 	CGL_controller
-# 	CGL_updater_testbench
-# 	DE1_SoC_testbench
-# 	Framebuffer_Read_testbench
-# 	VGA_Controller_testbench
-# 	VGA_Timing_testbench
-# 	cell_next_state_testbench
-# End time: 17:17:19 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:19 on Dec 01,2026
-# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
-# -- Compiling module FBLINE_FIFO
-# 
-# Top level modules:
-# 	FBLINE_FIFO
-# End time: 17:17:19 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:19 on Dec 01,2026
-# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
-# -- Compiling module CLOCK74_PLL
-# 
-# Top level modules:
-# 	CLOCK74_PLL
-# End time: 17:17:19 on Dec 01,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# End time: 17:17:19 on Dec 01,2026, Elapsed time: 0:00:42
+# End time: 21:32:43 on Dec 02,2026, Elapsed time: 0:01:23
 # Errors: 0, Warnings: 2
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:17:19 on Dec 01,2026
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:32:43 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(113): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Error: (vsim-3063) ../hdl/CGL_updater.sv(113): Port 'cache_sel' not found in the connected module (9th connection).
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'full_out'.
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'sel'.
-# Error loading design
-# Error: Error loading design
-#        Pausing macro execution
-# MACRO ./runsim.do PAUSED at line 35
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftwwyjk1".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftwwyjk1
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(260)
+#    Time: 5385 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 260
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:52 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:37:41 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -467,72 +192,71 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:17:52 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:37:41 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:52 on Dec 01,2026
+# Start time: 21:37:41 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:17:52 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:37:41 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:17:52 on Dec 01,2026
+# Start time: 21:37:41 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:17:52 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:37:41 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:17:19 on Dec 01,2026
+# End time: 21:37:41 on Dec 02,2026, Elapsed time: 0:04:58
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:37:41 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(113): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlft75en2e".
+#           Attempting to use alternate WLF file "./wlft4q0w2r".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlft75en2e
-# ** Error: (vish-4014) No objects found matching '/CGL_updater_testbench/board/mem'.
-# Executing ONERROR command at macro ./CGL_updater_wave.do line 30
+#           Using alternate file: ./wlft4q0w2r
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(143)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 143
-add wave -position 32  sim:/CGL_updater_testbench/board/mem0
-add wave -position 33  sim:/CGL_updater_testbench/board/mem1
-write format wave -window .main_pane.wave.interior.cs.body.pw.wf C:/Quartus/ECE271Local/Game_of_life/simulation/CGL_updater_wave.do
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(263)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 263
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:18:48 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:38:27 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -550,69 +274,71 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:18:49 on Dec 01,2026, Elapsed time: 0:00:01
+# End time: 21:38:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:18:49 on Dec 01,2026
+# Start time: 21:38:27 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:18:49 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:38:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:18:49 on Dec 01,2026
+# Start time: 21:38:27 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:18:49 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:38:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:18:49 on Dec 01,2026, Elapsed time: 0:01:30
-# Errors: 4, Warnings: 7
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:18:49 on Dec 01,2026
+# End time: 21:38:28 on Dec 02,2026, Elapsed time: 0:00:47
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:38:28 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(113): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftmxgyh6".
+#           Attempting to use alternate WLF file "./wlft3c3vkk".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftmxgyh6
+#           Using alternate file: ./wlft3c3vkk
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(143)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 143
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(265)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 265
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:20:35 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:39:27 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -630,69 +356,110 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:20:35 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:39:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:20:35 on Dec 01,2026
+# Start time: 21:39:27 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:20:35 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:39:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:20:35 on Dec 01,2026
+# Start time: 21:39:27 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:20:35 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:39:27 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:20:36 on Dec 01,2026, Elapsed time: 0:01:47
-# Errors: 0, Warnings: 4
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:20:36 on Dec 01,2026
+# End time: 21:39:28 on Dec 02,2026, Elapsed time: 0:01:00
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:39:28 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(113): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftvm239j".
+#           Attempting to use alternate WLF file "./wlftm8fry9".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftvm239j
+#           Using alternate file: ./wlftm8fry9
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(143)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 143
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(264)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 264
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:24:51 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:42:04 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# ** Error: ../hdl/CGL_controller.sv(132): (vlog-2110) Illegal reference to net "board_in".
+# ** Error: ../hdl/CGL_controller.sv(148): (vlog-2110) Illegal reference to net "board_in".
+# ** Error: ../hdl/CGL_controller.sv(162): (vlog-2110) Illegal reference to net "board_in".
+# ** Error: ../hdl/CGL_controller.sv(182): (vlog-2110) Illegal reference to net "board_in".
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# End time: 21:42:04 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 0
+# ** Error: C:/intelFPGA/17.0/modelsim_ase/win32aloem/vlog failed.
+# Error in macro ./runsim.do line 27
+# C:/intelFPGA/17.0/modelsim_ase/win32aloem/vlog failed.
+#     while executing
+# "vlog "../hdl/*.sv""
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:42:37 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -710,69 +477,71 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:24:51 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:42:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:24:51 on Dec 01,2026
+# Start time: 21:42:37 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:24:51 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:42:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:24:51 on Dec 01,2026
+# Start time: 21:42:37 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:24:51 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:42:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:24:52 on Dec 01,2026, Elapsed time: 0:04:16
-# Errors: 0, Warnings: 4
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:24:52 on Dec 01,2026
+# End time: 21:42:38 on Dec 02,2026, Elapsed time: 0:03:10
+# Errors: 7, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:42:38 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(113): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(113): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlft080iba".
+#           Attempting to use alternate WLF file "./wlftz2khza".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlft080iba
+#           Using alternate file: ./wlftz2khza
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(143)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 143
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(263)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 263
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:28:55 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:46:34 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -790,71 +559,71 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:28:55 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:46:34 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:28:55 on Dec 01,2026
+# Start time: 21:46:34 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:28:55 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:46:34 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:28:55 on Dec 01,2026
+# Start time: 21:46:34 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:28:55 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:46:34 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:28:56 on Dec 01,2026, Elapsed time: 0:04:04
-# Errors: 0, Warnings: 4
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:28:56 on Dec 01,2026
+# End time: 21:46:35 on Dec 02,2026, Elapsed time: 0:03:57
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:46:35 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(114): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(114): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftecrtfn".
+#           Attempting to use alternate WLF file "./wlftzmdnve".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftecrtfn
+#           Using alternate file: ./wlftzmdnve
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(145)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 145
-add wave -position 3  sim:/CGL_updater_testbench/sel
-write format wave -window .main_pane.wave.interior.cs.body.pw.wf C:/Quartus/ECE271Local/Game_of_life/simulation/CGL_updater_wave.do
-do runsim.do CGL_updater
-# CGL_updater
-# CGL_updater_testbench
+# ** Note: $stop    : ../hdl/CGL_controller.sv(263)
+#    Time: 8275 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 263
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
 # else statement
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:29:25 on Dec 01,2026
-# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# Start time: 21:48:24 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
 # -- Compiling module CGL_board
 # -- Compiling module CGL_board_testbench
 # -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
 # -- Compiling module CGL_updater
 # -- Compiling module CGL_updater_testbench
 # -- Compiling module DE1_SoC
@@ -872,55 +641,1204 @@ do runsim.do CGL_updater
 # 
 # Top level modules:
 # 	CGL_board_testbench
-# 	CGL_controller
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
 # 	CGL_updater_testbench
 # 	DE1_SoC_testbench
 # 	Framebuffer_Read_testbench
 # 	VGA_Controller_testbench
 # 	VGA_Timing_testbench
 # 	cell_next_state_testbench
-# End time: 17:29:25 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:48:24 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:29:25 on Dec 01,2026
+# Start time: 21:48:24 on Dec 02,2026
 # vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
 # -- Compiling module FBLINE_FIFO
 # 
 # Top level modules:
 # 	FBLINE_FIFO
-# End time: 17:29:25 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:48:24 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:29:25 on Dec 01,2026
+# Start time: 21:48:24 on Dec 02,2026
 # vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
 # -- Compiling module CLOCK74_PLL
 # 
 # Top level modules:
 # 	CLOCK74_PLL
-# End time: 17:29:25 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 21:48:24 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 17:29:26 on Dec 01,2026, Elapsed time: 0:00:30
-# Errors: 0, Warnings: 4
-# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_updater_testbench 
-# Start time: 17:29:26 on Dec 01,2026
+# End time: 21:48:25 on Dec 02,2026, Elapsed time: 0:01:50
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:48:25 on Dec 02,2026
 # Loading sv_std.std
-# Loading work.CGL_updater_testbench
-# Loading work.mux2_1
-# Loading work.CGL_updater
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
 # Loading work.CGL_board
 # Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
 # Loading work.cell_next_state
-# ** Warning: (vsim-3017) ../hdl/CGL_updater.sv(114): [TFMPC] - Too few port connections. Expected 10, found 9.
-#    Time: 0 ps  Iteration: 0  Instance: /CGL_updater_testbench/board File: ../hdl/CGL_board.sv
-# ** Warning: (vsim-3722) ../hdl/CGL_updater.sv(114): [TFMPC] - Missing connection for port 'full_out'.
 # ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
 #           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
-#           Attempting to use alternate WLF file "./wlftwrrigk".
+#           Attempting to use alternate WLF file "./wlfts5fj96".
 # ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
-#           Using alternate file: ./wlftwrrigk
+#           Using alternate file: ./wlfts5fj96
 # .main_pane.wave.interior.cs.body.pw.wf
 # .main_pane.structure.interior.cs.body.struct
 # .main_pane.objects.interior.cs.body.tree
-# ** Note: $stop    : ../hdl/CGL_updater.sv(145)
-#    Time: 645 ps  Iteration: 1  Instance: /CGL_updater_testbench
-# Break in Module CGL_updater_testbench at ../hdl/CGL_updater.sv line 145
+# ** Note: $stop    : ../hdl/CGL_controller.sv(265)
+#    Time: 8275 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 265
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:50:56 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 21:50:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:50:56 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 21:50:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:50:56 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 21:50:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 21:50:57 on Dec 02,2026, Elapsed time: 0:02:32
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:50:57 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftx8vnw3".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftx8vnw3
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(263)
+#    Time: 8275 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 263
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:53:56 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 21:53:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:53:56 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 21:53:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:53:56 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 21:53:56 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 21:53:57 on Dec 02,2026, Elapsed time: 0:03:00
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:53:57 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftr0ny7h".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftr0ny7h
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(267)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 267
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:54:13 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 21:54:13 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:54:13 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 21:54:14 on Dec 02,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:54:14 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 21:54:14 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 21:54:17 on Dec 02,2026, Elapsed time: 0:00:20
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:54:17 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft8inn90".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft8inn90
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(267)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 267
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:58:45 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 21:58:45 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:58:45 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 21:58:45 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 21:58:45 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 21:58:45 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 21:58:45 on Dec 02,2026, Elapsed time: 0:04:28
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 21:58:45 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft8r8aii".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft8r8aii
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(267)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 267
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:00:09 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:00:09 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:00:09 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:00:09 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:00:09 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:00:09 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:00:10 on Dec 02,2026, Elapsed time: 0:01:25
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:00:10 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft7fg68i".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft7fg68i
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(267)
+#    Time: 5715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 267
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:03:22 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:03:22 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:03:22 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:03:22 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:03:22 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:03:22 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:03:23 on Dec 02,2026, Elapsed time: 0:03:13
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:03:23 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftcckewk".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftcckewk
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(267)
+#    Time: 5875 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 267
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:05:57 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:05:57 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:05:57 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:05:57 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:05:57 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:05:57 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:05:58 on Dec 02,2026, Elapsed time: 0:02:35
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:05:58 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftwbxctf".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftwbxctf
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(269)
+#    Time: 8435 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 269
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:07:03 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:07:03 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:07:03 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:07:03 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:07:03 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:07:03 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:07:04 on Dec 02,2026, Elapsed time: 0:01:06
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:07:04 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftyqq12c".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftyqq12c
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(269)
+#    Time: 8435 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 269
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:10:54 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:10:54 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:10:54 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:10:54 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:10:54 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:10:54 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:10:55 on Dec 02,2026, Elapsed time: 0:03:51
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:10:55 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftwh0ikw".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftwh0ikw
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 9715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:12:49 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:12:49 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:12:49 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:12:49 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:12:50 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:12:50 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:12:50 on Dec 02,2026, Elapsed time: 0:01:55
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:12:50 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlfteg0dgv".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlfteg0dgv
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 9715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:13:43 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:13:43 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:13:43 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:13:43 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:13:43 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:13:43 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:13:44 on Dec 02,2026, Elapsed time: 0:00:54
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:13:44 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftce33d3".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftce33d3
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 9715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278
+add wave -position 12  sim:/CGL_controller_testbench/dut/updater_complete
+write format wave -window .main_pane.wave.interior.cs.body.pw.wf C:/Quartus/ECE271Local/Game_of_life/simulation/CGL_controller_wave.do
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:16:26 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:16:26 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:16:26 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:16:26 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:16:26 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:16:26 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:16:27 on Dec 02,2026, Elapsed time: 0:02:43
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:16:27 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftkywxtk".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftkywxtk
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 9715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:17:42 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:17:42 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:17:42 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:17:42 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:17:42 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:17:42 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:17:43 on Dec 02,2026, Elapsed time: 0:01:16
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:17:43 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft8fheea".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft8fheea
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 9715 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278
+do runsim.do CGL_controller
+# CGL_controller
+# CGL_controller_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:18:10 on Dec 02,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/mux2_1.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module mux2_1
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# End time: 22:18:10 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:18:10 on Dec 02,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 22:18:10 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:18:11 on Dec 02,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 22:18:11 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 22:18:11 on Dec 02,2026, Elapsed time: 0:00:28
+# Errors: 0, Warnings: 2
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_controller_testbench 
+# Start time: 22:18:11 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.CGL_controller_testbench
+# Loading work.CGL_controller
+# Loading work.CGL_board
+# Loading work.edge_cache
+# Loading work.CGL_updater
+# Loading work.CGL_setup
+# Loading work.cell_next_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftnw8i1y".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftnw8i1y
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_controller.sv(278)
+#    Time: 13555 ps  Iteration: 1  Instance: /CGL_controller_testbench
+# Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 278

@@ -12,12 +12,15 @@ module CGL_controller #(
     input  logic cursor_right,
     input  logic cursor_up,
     input  logic cursor_down,
-    input  logic cell_toggle
+    input  logic cell_toggle,
+
+    input  logic setup_suppress_update
 );
     typedef enum logic [1:0] {
         SETUP    = 2'b00,
         FB_WRITE = 2'b01,
-        UPDATE   = 2'b10
+        UPDATE   = 2'b10,
+        CLEAR    = 2'b11
     } cont_state_t;
 
     cont_state_t state;
@@ -47,9 +50,11 @@ module CGL_controller #(
     logic [$clog2(WIDTH)-1:0] cx;
     logic [$clog2(HEIGHT)-1:0] cy;
 
-    logic [PARALLELISM-1:0] setup_in;
     logic [PARALLELISM-1:0] setup_out;
     logic                 setup_we;
+
+    logic [$clog2(WIDTH)-1:0]  clear_x;
+    logic [$clog2(HEIGHT)-1:0] clear_y;
 
     CGL_board #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) board (
         .clk,
@@ -69,12 +74,12 @@ module CGL_controller #(
         .reset(updater_reset), 
         .board_in(updater_out), 
         .board_out, 
-        .updater_we, 
-        .updater_wx, 
-        .updater_wy, 
-        .updater_rx, 
-        .updater_ry, 
-        .updater_complete
+        .we(updater_we), 
+        .wx(updater_wx), 
+        .wy(updater_wy), 
+        .rx(updater_rx), 
+        .ry(updater_ry), 
+        .complete(updater_complete)
     );
 
     CGL_setup #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) setup (
@@ -87,24 +92,43 @@ module CGL_controller #(
         .toggle(cell_toggle),
         .cx,
         .cy,
-        .board_out(setup_in),
+        .board_out(board_full_out[1]),
         .board_in(setup_out),
         .board_we(setup_we)
     );
 
     always_ff @(posedge clk) begin
         if (reset) begin
+            state <= CLEAR;
 
+            clear_x <= 0;
+            clear_y <= 0;
+
+            board_sel <= 0;
         end else begin
             state <= ns;
 
-            if (updater_complete) board_sel = ~board_sel;
+            if (ns == UPDATE & state != UPDATE) board_sel = ~board_sel;
+
+            if (state == CLEAR) begin
+                clear_x <= clear_x + PARALLELISM;
+                
+                if (clear_x + PARALLELISM >= WIDTH) begin
+                    clear_y <= clear_y + 1;
+                    clear_x <= 0;
+
+                    if (clear_y + 1 >= HEIGHT) begin
+                        clear_y <= 0;
+                        clear_x <= 0;
+                    end
+                end
+            end
         end
     end
 
     always_comb begin
         setup_reset = reset; // Keeping the separate just in case
-        updater_reset = reset | state == UPDATE;
+        updater_reset = reset | state != UPDATE;
         case (state)
             UPDATE: begin
                 board_in = updater_out;
@@ -130,10 +154,26 @@ module CGL_controller #(
                 board_rx = cx;
                 board_ry = cy;
 
-                if (setup_we)
+                if (setup_we & ~setup_suppress_update)
                     ns = FB_WRITE;
-                else
+                else if (run_setup)
                     ns = SETUP;
+                else
+                    ns = UPDATE;
+            end
+
+            CLEAR: begin
+                board_in = {PARALLELISM{1'b0}};
+                board_we = 1;
+                board_wx = clear_x;
+                board_wy = clear_y;
+                board_rx = 0;
+                board_ry = 0;
+
+                if (clear_x + PARALLELISM >= WIDTH & clear_y + 1 >= HEIGHT)
+                    ns = SETUP;
+                else
+                    ns = CLEAR;
             end
 
             default: begin
@@ -151,6 +191,91 @@ module CGL_controller #(
                 board_ry = updater_ry;
             end
         endcase
+    end
+
+endmodule
+
+
+module CGL_controller_testbench ();
+    logic clk;
+    logic reset;
+
+    logic run_setup;
+    logic cursor_left;
+    logic cursor_right;
+    logic cursor_up;
+    logic cursor_down;
+    logic cell_toggle;
+
+    logic setup_suppress_update;
+
+    // pulsar in the middle and a blinker in the corners
+    logic [0:15] board [0:15] = '{
+        16'b1100000000000001,
+        16'b0000000000000000,
+        16'b0000111000111000,
+        16'b0000000000000000,
+        16'b0010000101000010,
+        16'b0010000101000010,
+        16'b0010000101000010,
+        16'b0000111000111000,
+        16'b0000000000000000,
+        16'b0000111000111000,
+        16'b0010000101000010,
+        16'b0010000101000010,
+        16'b0010000101000010,
+        16'b0000000000000000,
+        16'b0000111000111000,
+        16'b0000000000000000
+    };
+
+    CGL_controller #(.WIDTH(16), .HEIGHT(16)) dut (.clk, .reset, .run_setup, .cursor_left, .cursor_right, .cursor_up, .cursor_down, .cell_toggle, .setup_suppress_update);
+
+    initial begin
+        clk = 0;
+        forever #5 clk <= ~clk;
+    end
+
+    initial begin
+        @(posedge clk);
+        reset <= 1; run_setup <= 1; @(posedge clk);
+        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; setup_suppress_update <= 1;
+        reset <= 0;
+        
+        // Wait for clear to finish -----------------------------------------------------------
+        repeat(33) @(posedge clk);
+
+
+        // Begin writing initial board state --------------------------------------------------
+        cursor_left <= 1; cursor_up <= 1; repeat(8) @(posedge clk);
+
+        cell_toggle <= 0; cursor_left <= 0; cursor_up <= 0; @(posedge clk);
+        for (int j=0; j<8; j++) begin
+
+            for (int i=0; i<16; i++) begin
+                cursor_right <= 0; @(posedge clk);
+                cell_toggle <= board[j*2][i]; @(posedge clk);
+                cursor_right <= 1; cell_toggle <= 0; @(posedge clk);
+            end
+
+            cursor_right <= 0; cursor_down <= 1; cell_toggle <= 0; @(posedge clk);
+            cursor_down <= 0; @(posedge clk);
+
+            for (int i=16; i>0; i=i-1) begin
+                cursor_left <= 0; @(posedge clk);
+                cell_toggle <= board[(j*2)+1][i-1]; @(posedge clk);
+                cursor_left <= 1; cell_toggle <= 0; @(posedge clk);
+            end
+
+            cursor_left <= 0; cursor_down <= 1; cell_toggle <= 0; @(posedge clk);
+            cursor_down <= 0; @(posedge clk);
+        end
+
+
+        // Start simulation ------------------------------------------------------------------
+        run_setup <= 0; repeat(512) @(posedge clk);
+
+        $stop; @(posedge clk);
     end
 
 endmodule

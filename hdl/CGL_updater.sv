@@ -46,7 +46,7 @@ module CGL_updater #(
                 wy <= -3;
                 buffer_lev <= 0;
 
-                if (rx + BUS_WIDTH < rx) complete <= 1;
+                if (rx + BUS_WIDTH >= WIDTH) complete <= 1;
             end
         end
     end
