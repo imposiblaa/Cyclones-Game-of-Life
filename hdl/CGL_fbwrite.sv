@@ -19,7 +19,7 @@ module CGL_fbwrite #(
     output logic [$clog2(WIDTH)-1:0]    rx,
     output logic [$clog2(HEIGHT)-1:0]   ry,
 
-    input  logic [BUS_WIDTH-1:0]        data_in,
+    input  logic [BUS_WIDTH-1:0]        data_in             [2],
     input  logic [3:0]                  zoom,
     output logic                        complete,
 
@@ -47,6 +47,7 @@ module CGL_fbwrite #(
 
     logic                       queue_write;
     logic [7:0]                 writes_left;
+    logic [23:0]                px_newdata;
     logic [127:0]               px_reg;
     logic [2:0]                 px_index;
     logic                       rd_complete;
@@ -89,7 +90,7 @@ module CGL_fbwrite #(
                 if (~fifo_wr_complete) begin
                     // Bit shift register and add new value
                     px_reg <= px_reg >> 24;
-                    px_reg[119:96] <= {24{data_in[rx % BUS_WIDTH]}};
+                    px_reg[119:96] <= px_newdata;
 
                     // Write px_reg to fifo every 5 clock cycles
                     fifo_wrreq <= 0;
@@ -136,6 +137,13 @@ module CGL_fbwrite #(
         fifo_rdreq = queue_write | (writes_left > 1 & ~ddr3_waitrequest);
         ddr3_write = writes_left != 0 & ~complete;
 
+        case ({data_in[1][rx % BUS_WIDTH], data_in[0][rx % BUS_WIDTH]})
+            2'b00: px_newdata = 24'h000000; // dead cell
+            2'b11: px_newdata = 24'hffffff; // alive cell
+            2'b01: px_newdata = 24'h0000ff; // new birth
+            2'b10: px_newdata = 24'hff0000; // new death
+        endcase
+
         // Hold byteenable at 1 since we always want to write to the entire word
         ddr3_byteenable = '1;
 
@@ -168,7 +176,7 @@ module CGL_fbwrite_testbench ();
 
     logic [2:0] rx;
     logic [2:0] ry;
-    logic [1:0] data_in;
+    logic [3:0] data_in [2];
 
     logic [3:0] zoom;
 
@@ -188,7 +196,7 @@ module CGL_fbwrite_testbench ();
     logic           ddr3_r_readdatavalid;
     logic           ddr3_r_read;
 
-    CGL_fbwrite #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(2), .RES_X(10), .RES_Y(10)) dut 
+    CGL_fbwrite #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(4), .RES_X(10), .RES_Y(10)) dut 
         (.clk, .reset, .cx, .cy, .vx, .vy, .rx, .ry, .data_in, .zoom, .complete,
         .ddr3_address, .ddr3_burstcount, .ddr3_waitrequest, .ddr3_writedata, .ddr3_byteenable, .ddr3_write);
 
@@ -218,7 +226,7 @@ module CGL_fbwrite_testbench ();
         @(posedge clk);
 
         reset <= 1; @(posedge clk);
-        zoom <= 1; vx <= 4; vy <= 4; data_in <= 2'b10;
+        zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b1010, 4'b1001};
         reset <= 0; @(posedge clk);
 
         // reset <= 1; zoom <= 2; @(posedge clk);
@@ -228,7 +236,7 @@ module CGL_fbwrite_testbench ();
     end
 
     logic [4:0] tb_reads_left = 0;
-    logic [9:0] mem [10];
+    logic [1:0] mem [10][10];
     logic [4:0] val;
     always_ff @(posedge clk) begin
         if (complete & ~reset) begin
@@ -242,10 +250,12 @@ module CGL_fbwrite_testbench ();
             if (ddr3_r_readdatavalid) begin
                 tb_reads_left <= tb_reads_left - 1;
                 for (int i=0; i<5; i++) begin
-                    if (tb_reads_left % 2 == 1)
-                        mem[(21-tb_reads_left)/2][9-i] = ddr3_r_readdata[i*24];
-                    else
-                        mem[(21-tb_reads_left)/2][4-i] = ddr3_r_readdata[i*24];
+                    case (ddr3_r_readdata[i*24+:24])
+                        24'h000000: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 0;
+                        24'hffffff: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 1;
+                        24'h0000ff: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 2;
+                        24'hff0000: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 3;
+                    endcase
                 end
             end
 
