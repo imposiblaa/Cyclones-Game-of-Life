@@ -57,6 +57,7 @@ module CGL_fbwrite #(
     logic [2:0]   px_index;
 
     logic         rd_complete;
+    logic         fifo_wr_complete;
 
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
                        .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
@@ -66,6 +67,7 @@ module CGL_fbwrite #(
             px_x <= 0;
             px_y <= 0;
             rd_complete <= 0;
+            fifo_wr_complete <= 0;
             complete <= 0;
             px_index <= -1;
             fifo_wrreq <= 0;
@@ -76,27 +78,42 @@ module CGL_fbwrite #(
     
             fifo_sclr <= 0;
 
-            // Increment pixel coords from left to right and then top to bottom
-            px_x <= px_x + 1;
+            // -----------------( READ FROM THE BOARD )----------------------------------------------------------------------------------------
 
-            if (px_x + 1 >= RES_X) begin
-                px_x <= 0;
-                px_y <= px_y + 1;
-                if (px_y + 1 >= RES_Y)
-                    rd_complete <= 1; // Announce that reading from the board is complete
+            if (~fifo_full) begin // TODO: Test that pausing all these things at the same time does not cause data to get lost in the aether
+                if (~rd_complete) begin
+                    // Increment pixel coords from left to right and then top to bottom
+                    px_x <= px_x + 1;
+
+                    if (px_x + 1 >= RES_X) begin
+                        px_x <= 0;
+                        px_y <= px_y + 1;
+                        if (px_y + 1 >= RES_Y)
+                            rd_complete <= 1; // Announce that reading from the board is complete
+                    end
+                end
+
+                if (~fifo_wr_complete) begin
+                    // Bit shift register and add new value
+                    px_reg <= px_reg >> 24;
+                    px_reg[119:96] <= {24{data_in[rx % BUS_WIDTH]}};
+
+                    // Write px_reg to fifo every 5 clock cycles
+                    fifo_wrreq <= 0;
+                    px_index <= px_index + 1;
+                    if (px_index == 4) begin
+                        px_index <= 0;
+                        fifo_wrreq <= 1;
+                        if (rd_complete)
+                            fifo_wr_complete <= 1;
+
+                    end
+                end else
+                    fifo_wrreq <= 0;
             end
 
-            // Bit shift register and add new value
-            px_reg <= px_reg >> 24;
-            px_reg[119:96] <= {24{data_in[rx % BUS_WIDTH]}};
 
-            // Write px_reg to fifo every 5 clock cycles
-            px_index <= px_index + 1;
-            fifo_wrreq <= 0;
-            if (px_index == 4) begin
-                px_index <= 0;
-                fifo_wrreq <= 1;
-            end
+            // ----------------( WRITE TO THE FRAME BUFFER )------------------------------------------------------------------------------------
 
             // If the fifo isn't empty and we aren't currently writing, queue a new write
             if (~fifo_empty & writes_left == 0) 
@@ -107,7 +124,7 @@ module CGL_fbwrite #(
                 queue_write <= 0;
                 writes_left <= fifo_usedw;
                 ddr3_burstcount <= fifo_usedw;
-                ddr3_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw - 1;
+                ddr3_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw; // TODO: Fix addressing
             end
 
             // If we are in the middle of a write and the ddr3 is ready to accept a value, we have one less write to perform in this burst
@@ -117,12 +134,13 @@ module CGL_fbwrite #(
             // If the fifo is empty and we've finished reading the game board into it then we must be done.
             if (fifo_empty & rd_complete)
                 complete <= 1;
+
+            ddr3_write <= writes_left != 0 & ~complete;
         end
     end
 
     always_comb begin
-        ddr3_write = writes_left != 0;
-        fifo_rdreq = queue_write | (writes_left != 0 & ~ddr3_waitrequest);
+        fifo_rdreq = queue_write | (writes_left > 1 & ~ddr3_waitrequest);
 
         ddr3_byteenable = '1;
 
@@ -212,8 +230,20 @@ module CGL_fbwrite_testbench ();
         // reset <= 0; repeat(16) @(posedge clk);
     end
 
+    logic [4:0] tb_reads_left;
     always_ff @(posedge clk) begin
-        if (complete & ~reset)
+        if (complete & ~reset) begin
+            ddr3_r_address <= 0;
+            ddr3_r_burstcount <= 20;
+            ddr3_r_read <= 1;
+            tb_reads_left <= 21;
+        end
+
+        if (~ddr3_r_waitrequest)
+            tb_reads_left <= tb_reads_left - 1;
+
+        if (tb_reads_left == 1)
             $stop;
+
     end
 endmodule

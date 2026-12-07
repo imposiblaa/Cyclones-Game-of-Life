@@ -12,6 +12,7 @@ add wave -noupdate /CGL_fbwrite_testbench/data_in
 add wave -noupdate -radix unsigned /CGL_fbwrite_testbench/zoom
 add wave -noupdate /CGL_fbwrite_testbench/complete
 add wave -noupdate /CGL_fbwrite_testbench/dut/rd_complete
+add wave -noupdate /CGL_fbwrite_testbench/dut/fifo_wr_complete
 add wave -noupdate -radix unsigned /CGL_fbwrite_testbench/dut/px_x
 add wave -noupdate -radix unsigned /CGL_fbwrite_testbench/dut/px_y
 add wave -noupdate /CGL_fbwrite_testbench/dut/px_per_cell
@@ -42,7 +43,7 @@ add wave -noupdate -radix hexadecimal /CGL_fbwrite_testbench/ddr3_r_readdata
 add wave -noupdate /CGL_fbwrite_testbench/ddr3_r_readdatavalid
 add wave -noupdate /CGL_fbwrite_testbench/ddr3_r_read
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {6615000 ps} 0}
+WaveRestoreCursors {{Cursor 1} {15000 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -58,4 +59,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {27726563 ps}
+WaveRestoreZoom {0 ps} {1086750 ps}
