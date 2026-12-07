@@ -135,8 +135,9 @@ module CGL_fbwrite #(
             if (fifo_empty & rd_complete)
                 complete <= 1;
 
-            ddr3_write <= writes_left != 0 & ~complete;
-        end
+            ddr3_write <= writes_left != 0;
+        end else
+            ddr3_write <= 0;
     end
 
     always_comb begin
@@ -230,20 +231,32 @@ module CGL_fbwrite_testbench ();
         // reset <= 0; repeat(16) @(posedge clk);
     end
 
-    logic [4:0] tb_reads_left;
+    logic [4:0] tb_reads_left = 0;
+    logic [9:0] mem [10];
+    logic [4:0] val;
     always_ff @(posedge clk) begin
         if (complete & ~reset) begin
-            ddr3_r_address <= 0;
-            ddr3_r_burstcount <= 20;
-            ddr3_r_read <= 1;
-            tb_reads_left <= 21;
+            if (tb_reads_left == 0) begin
+                ddr3_r_address <= 0;
+                ddr3_r_burstcount <= 20;
+                ddr3_r_read <= 1;
+                tb_reads_left <= 21;
+            end
+
+            if (ddr3_r_readdatavalid) begin
+                tb_reads_left <= tb_reads_left - 1;
+                for (int i=0; i<5; i++) begin
+                    if (tb_reads_left % 2 == 1)
+                        mem[(21-tb_reads_left)/2][9-i] = ddr3_r_readdata[i*24];
+                    else
+                        mem[(21-tb_reads_left)/2][4-i] = ddr3_r_readdata[i*24];
+                end
+            end
+
+            if (tb_reads_left == 1)
+                $stop;
         end
 
-        if (~ddr3_r_waitrequest)
-            tb_reads_left <= tb_reads_left - 1;
-
-        if (tb_reads_left == 1)
-            $stop;
 
     end
 endmodule
