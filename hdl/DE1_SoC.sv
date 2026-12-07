@@ -75,7 +75,7 @@ module DE1_SoC (
 	assign LEDR[6] = hps_reset;
 
 	soc_system hps (
-		.hps_0_f2h_sdram0_clock_clk			(clk_74),	
+		.hps_0_f2h_sdram0_clock_clk			(CLOCK_50),	
 		.hps_0_f2h_sdram0_data_address		(sdram0_data_address),
 		.hps_0_f2h_sdram0_data_burstcount	(sdram0_data_burstcount),
 		.hps_0_f2h_sdram0_data_waitrequest	(sdram0_data_waitrequest),
