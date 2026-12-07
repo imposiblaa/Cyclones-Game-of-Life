@@ -19,6 +19,7 @@ add wave -noupdate /CGL_fbwrite_testbench/dut/px_per_cell
 add wave -noupdate /CGL_fbwrite_testbench/dut/CRIT_ZOOM
 add wave -noupdate /CGL_fbwrite_testbench/tb_reads_left
 add wave -noupdate -radix hexadecimal /CGL_fbwrite_testbench/dut/px_newdata
+add wave -noupdate /CGL_fbwrite_testbench/dut/draw_cursor
 add wave -noupdate -radix unsigned -childformat {{{/CGL_fbwrite_testbench/mem[0]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[1]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[2]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[3]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[4]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[5]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[6]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[7]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[8]} -radix unsigned} {{/CGL_fbwrite_testbench/mem[9]} -radix unsigned}} -subitemconfig {{/CGL_fbwrite_testbench/mem[0]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[1]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[2]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[3]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[4]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[5]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[6]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[7]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[8]} {-height 15 -radix unsigned} {/CGL_fbwrite_testbench/mem[9]} {-height 15 -radix unsigned}} /CGL_fbwrite_testbench/mem
 add wave -noupdate -divider fifo
 add wave -noupdate /CGL_fbwrite_testbench/dut/fifo_wrreq
@@ -46,7 +47,7 @@ add wave -noupdate -radix hexadecimal /CGL_fbwrite_testbench/ddr3_r_readdata
 add wave -noupdate /CGL_fbwrite_testbench/ddr3_r_readdatavalid
 add wave -noupdate /CGL_fbwrite_testbench/ddr3_r_read
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {119736 ps} 0}
+WaveRestoreCursors {{Cursor 1} {1486941 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 187
@@ -62,4 +63,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {419648 ps}
+WaveRestoreZoom {0 ps} {28061250 ps}

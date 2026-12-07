@@ -52,6 +52,7 @@ module CGL_fbwrite #(
     logic [2:0]                 px_index;
     logic                       rd_complete;
     logic                       fifo_wr_complete;
+    logic                       draw_cursor;
 
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
                        .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
@@ -68,6 +69,7 @@ module CGL_fbwrite #(
             queue_write <= 0;
             writes_left <= 0;
             fifo_sclr <= 1;
+            draw_cursor <= 0;
         end else if (~complete) begin
     
             fifo_sclr <= 0;
@@ -85,6 +87,8 @@ module CGL_fbwrite #(
                         if (px_y + 1 >= RES_Y)
                             rd_complete <= 1; // Announce that reading from the board is complete
                     end
+
+                    draw_cursor <= (rx == cx & ry == cy);
                 end
 
                 if (~fifo_wr_complete) begin
@@ -137,11 +141,14 @@ module CGL_fbwrite #(
         fifo_rdreq = queue_write | (writes_left > 1 & ~ddr3_waitrequest);
         ddr3_write = writes_left != 0 & ~complete;
 
-        case ({data_in[1][rx % BUS_WIDTH], data_in[0][rx % BUS_WIDTH]})
-            2'b00: px_newdata = 24'h000000; // dead cell
-            2'b11: px_newdata = 24'hffffff; // alive cell
-            2'b01: px_newdata = 24'h0000ff; // new birth
-            2'b10: px_newdata = 24'hff0000; // new death
+        // Determine the color of the current cell depending on its new and old states
+        casez ({draw_cursor, data_in[1][rx % BUS_WIDTH], data_in[0][rx % BUS_WIDTH]})
+            3'b1?1: px_newdata = 24'h9aff9a; // alive cell w/ cursor
+            3'b1?0: px_newdata = 24'h2a5a2a; // dead cell w/ cursor
+            3'b000: px_newdata = 24'h000000; // dead cell
+            3'b011: px_newdata = 24'hffffff; // alive cell
+            3'b001: px_newdata = 24'h0000ff; // new birth
+            3'b010: px_newdata = 24'hff0000; // new death
         endcase
 
         // Hold byteenable at 1 since we always want to write to the entire word
@@ -227,6 +234,7 @@ module CGL_fbwrite_testbench ();
 
         reset <= 1; @(posedge clk);
         zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b0110, 4'b1010};
+        cx <= 5; cy <= 5;
         reset <= 0; @(posedge clk);
 
         // reset <= 1; zoom <= 2; @(posedge clk);
@@ -236,7 +244,7 @@ module CGL_fbwrite_testbench ();
     end
 
     logic [4:0] tb_reads_left = 0;
-    logic [1:0] mem [10][10];
+    logic [2:0] mem [10][10];
     logic [4:0] val;
     always_ff @(posedge clk) begin
         if (complete & ~reset) begin
@@ -255,6 +263,8 @@ module CGL_fbwrite_testbench ();
                         24'hffffff: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 1;
                         24'h0000ff: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 2;
                         24'hff0000: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 3;
+                        24'h9aff9a: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 5;
+                        24'h2a5a2a: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 6;
                     endcase
                 end
             end
