@@ -174,7 +174,9 @@ module Framebuffer_Read_testbench ();
         .hps_0_f2h_sdram1_data_read(ddr3_read)
     );
 
-    Framebuffer_Read fbr (
+    Framebuffer_Read #(
+        .WIDTH(1280), .HEIGHT(720), .H_BLANK_END(1280 + 110 + 40 + 220), .V_BLANK_END(720 + 5 + 5 + 20), .START_ADDR(16'h100)
+    ) fbr (
         .clk_74,
         .reset(fbr_reset),
         .ddr3_address,
@@ -190,7 +192,9 @@ module Framebuffer_Read_testbench ();
         .px_b
     );
 
-    VGA_Timing vga (.clk_74, .reset, .hcount, .vcount);
+    VGA_Timing #(
+        .WIDTH(1280), .HEIGHT(720), .H_FRONTPORCH(110), .H_SYNC(40), .H_BACKPORCH(220), .V_FRONTPORCH(5), .V_SYNC(5), .V_BACKPORCH(20)
+    ) vga (.clk_74, .reset, .hcount, .vcount);
     
     parameter CLOCK_74_PERIOD = 13.47;
     initial begin
