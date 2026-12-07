@@ -26,12 +26,12 @@ module CGL_fbwrite #(
 
     output logic complete,
 
-	output logic [27:0] 	sdram0_data_address, 
-	output logic [7:0] 	    sdram0_data_burstcount, 
-	input  logic 			sdram0_data_waitrequest, 
-	output logic [127:0] 	sdram0_data_writedata, 
-	output logic [15:0] 	sdram0_data_byteenable, 
-	output logic 			sdram0_data_write
+	output logic [27:0] 	ddr3_address, 
+	output logic [7:0] 	    ddr3_burstcount, 
+	input  logic 			ddr3_waitrequest, 
+	output logic [127:0] 	ddr3_writedata, 
+	output logic [15:0] 	ddr3_byteenable, 
+	output logic 			ddr3_write
 );
 
     logic fifo_wrreq;
@@ -57,7 +57,7 @@ module CGL_fbwrite #(
     logic [2:0]   px_index;
 
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
-                       .empty(fifo_empty), .full(fifo_full), .q(sdram0_data_writedata), .usedw(fifo_usedw));
+                       .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
 
     always_ff @(posedge clk) begin
         if (reset) begin
@@ -95,20 +95,20 @@ module CGL_fbwrite #(
             if (queue_write) begin
                 queue_write <= 0;
                 writes_left <= fifo_usedw;
-                sdram0_data_burstcount <= fifo_usedw;
-                sdram0_data_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw - 1;
+                ddr3_burstcount <= fifo_usedw;
+                ddr3_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw - 1;
             end
 
-            if (writes_left != 0 & ~sdram0_data_waitrequest)
+            if (writes_left != 0 & ~ddr3_waitrequest)
                 writes_left <= writes_left - 1;
         end
     end
 
     always_comb begin
-        sdram0_data_write = writes_left != 0;
-        fifo_rdreq = queue_write | (writes_left != 0 & ~sdram0_data_waitrequest);
+        ddr3_write = writes_left != 0;
+        fifo_rdreq = queue_write | (writes_left != 0 & ~ddr3_waitrequest);
 
-        sdram0_data_byteenable = '1;
+        ddr3_byteenable = '1;
 
         if (zoom >= CRIT_ZOOM) begin
             px_per_cell = 2**(zoom-CRIT_ZOOM);
@@ -137,23 +137,46 @@ module CGL_fbwrite_testbench ();
 
     logic [2:0] rx;
     logic [2:0] ry;
-    logic data_in;
+    logic [1:0] data_in;
 
     logic [3:0] zoom;
 
     logic complete;
 
-	logic [27:0] 	sdram0_data_address; 
-	logic [7:0] 	sdram0_data_burstcount; 
-	logic 			sdram0_data_waitrequest; 
-	logic [127:0] 	sdram0_data_writedata; 
-	logic [15:0] 	sdram0_data_byteenable; 
-	logic 			sdram0_data_write;
+	logic [27:0] 	ddr3_address; 
+	logic [7:0] 	ddr3_burstcount; 
+	logic 			ddr3_waitrequest; 
+	logic [127:0] 	ddr3_writedata; 
+	logic [15:0] 	ddr3_byteenable; 
+	logic 			ddr3_write;
 
-    CGL_fbwrite #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(1), .RES_X(10), .RES_Y(10)) dut 
+    logic [27:0]    ddr3_r_address;
+    logic [7:0]     ddr3_r_burstcount;
+    logic           ddr3_r_waitrequest;
+    logic [127:0]   ddr3_r_readdata;
+    logic           ddr3_r_readdatavalid;
+    logic           ddr3_r_read;
+
+    CGL_fbwrite #(.WIDTH(8), .HEIGHT(8), .BUS_WIDTH(2), .RES_X(10), .RES_Y(10)) dut 
         (.clk, .reset, .cx, .cy, .vx, .vy, .rx, .ry, .data_in, .zoom, .complete,
-        .sdram0_data_address, .sdram0_data_burstcount, .sdram0_data_waitrequest, .sdram0_data_writedata, .sdram0_data_byteenable, .sdram0_data_write);
+        .ddr3_address, .ddr3_burstcount, .ddr3_waitrequest, .ddr3_writedata, .ddr3_byteenable, .ddr3_write);
 
+    soc_system hps (
+        .hps_0_f2h_sdram0_clock_clk(clk),
+        .hps_0_f2h_sdram0_data_address(ddr3_address),
+        .hps_0_f2h_sdram0_data_burstcount(ddr3_burstcount),
+        .hps_0_f2h_sdram0_data_waitrequest(ddr3_waitrequest),
+        .hps_0_f2h_sdram0_data_writedata(ddr3_writedata),
+        .hps_0_f2h_sdram0_data_byteenable(ddr3_byteenable),
+        .hps_0_f2h_sdram0_data_write(ddr3_write),
+        .hps_0_f2h_sdram1_clock_clk(clk),
+        .hps_0_f2h_sdram1_data_address(ddr3_r_address),
+        .hps_0_f2h_sdram1_data_burstcount(ddr3_r_burstcount),
+        .hps_0_f2h_sdram1_data_waitrequest(ddr3_r_waitrequest),
+        .hps_0_f2h_sdram1_data_readdata(ddr3_r_readdata),
+        .hps_0_f2h_sdram1_data_readdatavalid(ddr3_r_readdatavalid),
+        .hps_0_f2h_sdram1_data_read(ddr3_r_read)
+    );
 
     initial begin
         clk = 0;
@@ -164,7 +187,7 @@ module CGL_fbwrite_testbench ();
         @(posedge clk);
 
         reset <= 1; @(posedge clk);
-        zoom <= 1; vx <= 4; vy <= 4; data_in <= 1; sdram0_data_waitrequest <= 0;
+        zoom <= 1; vx <= 4; vy <= 4; data_in <= 2'b10;
         reset <= 0; repeat(64) @(posedge clk);
         reset <= 1; zoom <= 2; @(posedge clk);
         reset <= 0; repeat(16) @(posedge clk);
