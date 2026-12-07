@@ -9,55 +9,48 @@ module CGL_fbwrite #(
 
     parameter int CRIT_ZOOM = (HEIGHT + RES_Y - 1) / RES_Y // Number of zoom levels where each pixel represents more than 1 cell
 ) (
-    input  logic clk,
-    input  logic reset,
+    input  logic                        clk,
+    input  logic                        reset,
 
-    input  logic [$clog2(WIDTH)-1:0] cx,
-    input  logic [$clog2(HEIGHT)-1:0] cy,
+    input  logic [$clog2(WIDTH)-1:0]    cx,
+    input  logic [$clog2(HEIGHT)-1:0]   cy,
+    input  logic [$clog2(WIDTH)-1:0]    vx,
+    input  logic [$clog2(HEIGHT)-1:0]   vy,
+    output logic [$clog2(WIDTH)-1:0]    rx,
+    output logic [$clog2(HEIGHT)-1:0]   ry,
 
-    input  logic [$clog2(WIDTH)-1:0] vx,
-    input  logic [$clog2(HEIGHT)-1:0] vy,
+    input  logic [BUS_WIDTH-1:0]        data_in,
+    input  logic [3:0]                  zoom,
+    output logic                        complete,
 
-    output logic [$clog2(WIDTH)-1:0] rx,
-    output logic [$clog2(HEIGHT)-1:0] ry,
-    input  logic [BUS_WIDTH-1:0] data_in,
-
-    input  logic [3:0] zoom,
-
-    output logic complete,
-
-	output logic [27:0] 	ddr3_address, 
-	output logic [7:0] 	    ddr3_burstcount, 
-	input  logic 			ddr3_waitrequest, 
-	output logic [127:0] 	ddr3_writedata, 
-	output logic [15:0] 	ddr3_byteenable, 
-	output logic 			ddr3_write
+	output logic [27:0] 	            ddr3_address, 
+	output logic [7:0] 	                ddr3_burstcount, 
+	input  logic 			            ddr3_waitrequest, 
+	output logic [127:0] 	            ddr3_writedata, 
+	output logic [15:0] 	            ddr3_byteenable, 
+	output logic 			            ddr3_write
 );
 
-    logic fifo_wrreq;
-    logic fifo_empty;
-    logic fifo_full;
-    logic fifo_sclr;
-    logic fifo_rdreq;
-    logic [7:0] fifo_usedw;
+    logic                       fifo_wrreq;
+    logic                       fifo_empty;
+    logic                       fifo_full;
+    logic                       fifo_sclr;
+    logic                       fifo_rdreq;
+    logic [7:0]                 fifo_usedw;
 
 
-    logic [$clog2(RES_X)-1:0] px_x;
-    logic [$clog2(RES_Y)-1:0] px_y;
+    logic [$clog2(RES_X)-1:0]   px_x;
+    logic [$clog2(RES_Y)-1:0]   px_y;
+    logic [$clog2(RES_X)-1:0]   x_offset;
+    logic [$clog2(RES_Y)-1:0]   y_offset;
+    logic [$clog2(RES_Y)-1:0]   px_per_cell;
 
-    logic [$clog2(RES_X)-1:0] x_offset;
-    logic [$clog2(RES_Y)-1:0] y_offset;
-
-    logic [$clog2(RES_Y)-1:0] px_per_cell;
-
-    logic       queue_write;
-    logic [7:0] writes_left;
-
-    logic [127:0] px_reg;
-    logic [2:0]   px_index;
-
-    logic         rd_complete;
-    logic         fifo_wr_complete;
+    logic                       queue_write;
+    logic [7:0]                 writes_left;
+    logic [127:0]               px_reg;
+    logic [2:0]                 px_index;
+    logic                       rd_complete;
+    logic                       fifo_wr_complete;
 
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
                        .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
@@ -78,7 +71,7 @@ module CGL_fbwrite #(
     
             fifo_sclr <= 0;
 
-            // -----------------( READ FROM THE BOARD )----------------------------------------------------------------------------------------
+            // =================( READ FROM THE BOARD )========================================================================================
 
             if (~fifo_full) begin // TODO: Test that pausing all these things at the same time does not cause data to get lost in the aether
                 if (~rd_complete) begin
@@ -105,7 +98,7 @@ module CGL_fbwrite #(
                         px_index <= 0;
                         fifo_wrreq <= 1;
                         if (rd_complete)
-                            fifo_wr_complete <= 1;
+                            fifo_wr_complete <= 1; // Announce that writing to the fifo is complete
 
                     end
                 end else
@@ -113,13 +106,14 @@ module CGL_fbwrite #(
             end
 
 
-            // ----------------( WRITE TO THE FRAME BUFFER )------------------------------------------------------------------------------------
+            // ================( WRITE TO THE FRAME BUFFER )====================================================================================
 
             // If the fifo isn't empty and we aren't currently writing, queue a new write
             if (~fifo_empty & writes_left == 0) 
                 queue_write <= 1;
 
-            // Start a burst write to clear whatever is currently in the fifo (address is that of the earliest value in the fifo)
+            // when a write is queued, start a burst write to clear whatever is currently 
+            // in the fifo (address is that of the earliest value in the fifo)
             if (queue_write) begin
                 queue_write <= 0;
                 writes_left <= fifo_usedw;
@@ -132,17 +126,21 @@ module CGL_fbwrite #(
                 writes_left <= writes_left - 1;
 
             // If the fifo is empty and we've finished reading the game board into it then we must be done.
-            if (fifo_empty & rd_complete)
+            if (fifo_empty & fifo_wr_complete)
                 complete <= 1;
         end
     end
 
     always_comb begin
+        // Control read and write signals combinationally so they don't lag
         fifo_rdreq = queue_write | (writes_left > 1 & ~ddr3_waitrequest);
         ddr3_write = writes_left != 0 & ~complete;
 
+        // Hold byteenable at 1 since we always want to write to the entire word
         ddr3_byteenable = '1;
 
+        // Map pixel coordinates to board coordinates based on zoom and viewbox position
+        // TODO: Implement zoom levels where there are multiple cells per pixel
         if (zoom >= CRIT_ZOOM) begin
             px_per_cell = 2**(zoom-CRIT_ZOOM);
 
