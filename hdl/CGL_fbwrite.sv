@@ -73,18 +73,24 @@ module CGL_fbwrite #(
             writes_left <= 0;
             fifo_sclr <= 1;
         end else if (~complete) begin
+    
             fifo_sclr <= 0;
+
+            // Increment pixel coords from left to right and then top to bottom
             px_x <= px_x + 1;
 
             if (px_x + 1 >= RES_X) begin
                 px_x <= 0;
                 px_y <= px_y + 1;
                 if (px_y + 1 >= RES_Y)
-                    rd_complete <= 1;
+                    rd_complete <= 1; // Announce that reading from the board is complete
             end
 
+            // Bit shift register and add new value
             px_reg <= px_reg >> 24;
             px_reg[119:96] <= {24{data_in[rx % BUS_WIDTH]}};
+
+            // Write px_reg to fifo every 5 clock cycles
             px_index <= px_index + 1;
             fifo_wrreq <= 0;
             if (px_index == 4) begin
@@ -92,9 +98,11 @@ module CGL_fbwrite #(
                 fifo_wrreq <= 1;
             end
 
+            // If the fifo isn't empty and we aren't currently writing, queue a new write
             if (~fifo_empty & writes_left == 0) 
                 queue_write <= 1;
 
+            // Start a burst write to clear whatever is currently in the fifo (address is that of the earliest value in the fifo)
             if (queue_write) begin
                 queue_write <= 0;
                 writes_left <= fifo_usedw;
@@ -102,9 +110,11 @@ module CGL_fbwrite #(
                 ddr3_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw - 1;
             end
 
+            // If we are in the middle of a write and the ddr3 is ready to accept a value, we have one less write to perform in this burst
             if (writes_left != 0 & ~ddr3_waitrequest)
                 writes_left <= writes_left - 1;
 
+            // If the fifo is empty and we've finished reading the game board into it then we must be done.
             if (fifo_empty & rd_complete)
                 complete <= 1;
         end
