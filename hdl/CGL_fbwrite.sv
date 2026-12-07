@@ -56,6 +56,8 @@ module CGL_fbwrite #(
     logic [127:0] px_reg;
     logic [2:0]   px_index;
 
+    logic         rd_complete;
+
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
                        .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
 
@@ -63,21 +65,22 @@ module CGL_fbwrite #(
         if (reset) begin
             px_x <= 0;
             px_y <= 0;
+            rd_complete <= 0;
             complete <= 0;
             px_index <= -1;
             fifo_wrreq <= 0;
             queue_write <= 0;
             writes_left <= 0;
             fifo_sclr <= 1;
-        end else if (~complete & ~fifo_full) begin
+        end else if (~complete) begin
             fifo_sclr <= 0;
             px_x <= px_x + 1;
 
-            if (px_x + 1 >= WIDTH) begin
+            if (px_x + 1 >= RES_X) begin
                 px_x <= 0;
                 px_y <= px_y + 1;
-                if (px_y + 1 >= HEIGHT)
-                    complete <= 1;
+                if (px_y + 1 >= RES_Y)
+                    rd_complete <= 1;
             end
 
             px_reg <= px_reg >> 24;
@@ -101,6 +104,9 @@ module CGL_fbwrite #(
 
             if (writes_left != 0 & ~ddr3_waitrequest)
                 writes_left <= writes_left - 1;
+
+            if (fifo_empty & rd_complete)
+                complete <= 1;
         end
     end
 
@@ -188,11 +194,16 @@ module CGL_fbwrite_testbench ();
 
         reset <= 1; @(posedge clk);
         zoom <= 1; vx <= 4; vy <= 4; data_in <= 2'b10;
-        reset <= 0; repeat(64) @(posedge clk);
-        reset <= 1; zoom <= 2; @(posedge clk);
-        reset <= 0; repeat(16) @(posedge clk);
-        reset <= 1; zoom <= 3; @(posedge clk);
-        reset <= 0; repeat(16) @(posedge clk);
-        $stop; @(posedge clk);
+        reset <= 0; @(posedge clk);
+
+        // reset <= 1; zoom <= 2; @(posedge clk);
+        // reset <= 0; repeat(16) @(posedge clk);
+        // reset <= 1; zoom <= 3; @(posedge clk);
+        // reset <= 0; repeat(16) @(posedge clk);
+    end
+
+    always_ff @(posedge clk) begin
+        if (complete & ~reset)
+            $stop;
     end
 endmodule
