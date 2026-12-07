@@ -226,7 +226,7 @@ module CGL_fbwrite_testbench ();
         @(posedge clk);
 
         reset <= 1; @(posedge clk);
-        zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b1010, 4'b1001};
+        zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b0110, 4'b1010};
         reset <= 0; @(posedge clk);
 
         // reset <= 1; zoom <= 2; @(posedge clk);
@@ -251,10 +251,10 @@ module CGL_fbwrite_testbench ();
                 tb_reads_left <= tb_reads_left - 1;
                 for (int i=0; i<5; i++) begin
                     case (ddr3_r_readdata[i*24+:24])
-                        24'h000000: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 0;
-                        24'hffffff: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 1;
-                        24'h0000ff: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 2;
-                        24'hff0000: mem[(21-tb_reads_left)/2][4+5*(tb_reads_left%2)-i] = 3;
+                        24'h000000: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 0;
+                        24'hffffff: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 1;
+                        24'h0000ff: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 2;
+                        24'hff0000: mem[(21-tb_reads_left)/2][i+5*((tb_reads_left+1)%2)] = 3;
                     endcase
                 end
             end
