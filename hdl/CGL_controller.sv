@@ -1,8 +1,12 @@
+`timescale 1ns / 1ps
 module CGL_controller #(
     parameter int WIDTH = 1024,
     parameter int HEIGHT = 1024,
 
-    parameter int PARALLELISM = 8
+    parameter int PARALLELISM = 8,
+
+    parameter int RES_X = 1280,
+    parameter int RES_Y = 720
 ) (
     input  logic clk,
     input  logic reset,
@@ -14,7 +18,14 @@ module CGL_controller #(
     input  logic cursor_down,
     input  logic cell_toggle,
 
-    input  logic setup_suppress_update
+    input  logic setup_suppress_update,
+
+	output logic [27:0]  ddr3_address, 
+	output logic [7:0]   ddr3_burstcount, 
+	input  logic 	     ddr3_waitrequest, 
+	output logic [127:0] ddr3_writedata, 
+	output logic [15:0]  ddr3_byteenable, 
+	output logic 		 ddr3_write
 );
     typedef enum logic [1:0] {
         SETUP    = 2'b00,
@@ -55,6 +66,14 @@ module CGL_controller #(
 
     logic [$clog2(WIDTH)-1:0]  clear_x;
     logic [$clog2(HEIGHT)-1:0] clear_y;
+
+    logic [$clog2(WIDTH)-1:0]  fbwrite_rx;
+    logic [$clog2(HEIGHT)-1:0] fbwrite_ry;
+    logic [$clog2(WIDTH)-1:0]  fbwrite_vx;
+    logic [$clog2(HEIGHT)-1:0] fbwrite_vy;
+    logic [3:0]                fbwrite_zoom;
+    logic                      fbwrite_complete;
+    logic                      fbwrite_reset;
 
     CGL_board #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) board (
         .clk,
@@ -97,6 +116,26 @@ module CGL_controller #(
         .board_we(setup_we)
     );
 
+    CGL_fbwrite #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM), .RES_X(RES_X), .RES_Y(RES_Y)) fbw (
+        .clk,
+        .reset(fbwrite_reset),
+        .cx,
+        .cy,
+        .vx(fbwrite_vx),
+        .vy(fbwrite_vx),
+        .rx(fbwrite_rx),
+        .ry(fbwrite_ry),
+        .data_in(board_full_out),
+        .zoom(fbwrite_zoom),
+        .complete(fbwrite_complete),
+        .ddr3_address,
+        .ddr3_burstcount,
+        .ddr3_writedata,
+        .ddr3_waitrequest,
+        .ddr3_byteenable,
+        .ddr3_write
+    );
+
     always_ff @(posedge clk) begin
         if (reset) begin
             state <= CLEAR;
@@ -105,6 +144,10 @@ module CGL_controller #(
             clear_y <= 0;
 
             board_sel <= 0;
+
+            fbwrite_vx <= WIDTH/2;
+            fbwrite_vy <= WIDTH/2;
+            fbwrite_zoom <= 1;
         end else begin
             state <= ns;
 
@@ -127,8 +170,9 @@ module CGL_controller #(
     end
 
     always_comb begin
-        setup_reset = reset; // Keeping the separate just in case
+        setup_reset = reset; // Keeping these separate just in case
         updater_reset = reset | state != UPDATE;
+        fbwrite_reset = reset | state != FB_WRITE;
         case (state)
             UPDATE: begin
                 board_in = updater_out;
@@ -176,6 +220,22 @@ module CGL_controller #(
                     ns = CLEAR;
             end
 
+            FB_WRITE: begin
+                board_in = '0;
+                board_we = 0;
+                board_wx = 0;
+                board_wy = 0;
+                board_rx = fbwrite_rx;
+                board_ry = fbwrite_ry;
+
+                if (fbwrite_complete) begin
+                    if (run_setup)
+                        ns = SETUP;
+                    else
+                        ns = UPDATE;
+                end
+            end
+
             default: begin
                 if (run_setup) 
                     ns = SETUP;
@@ -209,6 +269,13 @@ module CGL_controller_testbench ();
 
     logic setup_suppress_update;
 
+	logic [27:0] 	            ddr3_address; 
+	logic [7:0]                 ddr3_burstcount; 
+	logic 			            ddr3_waitrequest; 
+	logic [127:0] 	            ddr3_writedata; 
+	logic [15:0] 	            ddr3_byteenable; 
+	logic 			            ddr3_write;
+
     // pulsar in the middle and a blinker in the corners
     logic [0:15] board [0:15] = '{
         16'b1100000000000001,
@@ -229,7 +296,22 @@ module CGL_controller_testbench ();
         16'b0000000000000000
     };
 
-    CGL_controller #(.WIDTH(16), .HEIGHT(16)) dut (.clk, .reset, .run_setup, .cursor_left, .cursor_right, .cursor_up, .cursor_down, .cell_toggle, .setup_suppress_update);
+    CGL_controller #(.WIDTH(16), .HEIGHT(16), .RES_X(20), .RES_Y(20)) dut (
+        .clk,
+        .reset,
+        .run_setup,
+        .cursor_left,
+        .cursor_right,
+        .cursor_up,
+        .cursor_down,
+        .cell_toggle,
+        .setup_suppress_update,
+        .ddr3_address,
+        .ddr3_burstcount,
+        .ddr3_waitrequest,
+        .ddr3_writedata,
+        .ddr3_byteenable,
+        .ddr3_write);
 
     initial begin
         clk = 0;
@@ -239,14 +321,14 @@ module CGL_controller_testbench ();
     initial begin
         @(posedge clk);
         reset <= 1; run_setup <= 1; @(posedge clk);
-        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; setup_suppress_update <= 1;
+        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; setup_suppress_update <= 1; ddr3_waitrequest <= 0;
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------
         repeat(33) @(posedge clk);
 
 
-        // Begin writing initial board state --------------------------------------------------
+        // Write initial board state ----------------------------------------------------------
         cursor_left <= 1; cursor_up <= 1; repeat(8) @(posedge clk);
 
         cell_toggle <= 0; cursor_left <= 0; cursor_up <= 0; @(posedge clk);

@@ -24,10 +24,17 @@ add wave -noupdate -radix unsigned /CGL_controller_testbench/dut/board_rx
 add wave -noupdate -radix unsigned /CGL_controller_testbench/dut/board_ry
 add wave -noupdate /CGL_controller_testbench/dut/board_sel
 add wave -noupdate -divider Mem
-add wave -noupdate -expand /CGL_controller_testbench/dut/board/mem0
-add wave -noupdate -expand /CGL_controller_testbench/dut/board/mem1
+add wave -noupdate /CGL_controller_testbench/dut/board/mem0
+add wave -noupdate /CGL_controller_testbench/dut/board/mem1
+add wave -noupdate -divider ddr3
+add wave -noupdate -radix unsigned /CGL_controller_testbench/dut/fbw/CRIT_ZOOM
+add wave -noupdate -radix hexadecimal /CGL_controller_testbench/ddr3_address
+add wave -noupdate -radix unsigned /CGL_controller_testbench/ddr3_burstcount
+add wave -noupdate /CGL_controller_testbench/ddr3_waitrequest
+add wave -noupdate -radix hexadecimal /CGL_controller_testbench/ddr3_writedata
+add wave -noupdate /CGL_controller_testbench/ddr3_write
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {8892 ps} 0}
+WaveRestoreCursors {{Cursor 1} {1297031 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -43,4 +50,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {10201 ps}
+WaveRestoreZoom {0 ps} {14232750 ps}
