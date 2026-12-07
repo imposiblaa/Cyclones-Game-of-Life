@@ -134,14 +134,12 @@ module CGL_fbwrite #(
             // If the fifo is empty and we've finished reading the game board into it then we must be done.
             if (fifo_empty & rd_complete)
                 complete <= 1;
-
-            ddr3_write <= writes_left != 0;
-        end else
-            ddr3_write <= 0;
+        end
     end
 
     always_comb begin
         fifo_rdreq = queue_write | (writes_left > 1 & ~ddr3_waitrequest);
+        ddr3_write = writes_left != 0 & ~complete;
 
         ddr3_byteenable = '1;
 
