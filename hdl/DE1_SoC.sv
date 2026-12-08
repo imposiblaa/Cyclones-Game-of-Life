@@ -59,6 +59,13 @@ module DE1_SoC (
 	logic 			sdram1_data_read; 
 	logic 			hps_reset;
 
+	logic           cursor_left;
+	logic           cursor_right;
+	logic           cursor_up;
+	logic           cursor_down;
+	logic           cell_toggle;
+	logic           run_setup;
+
 	logic [7:0]     fifo_usedw;
 	// Default values, turns off the HEX displays
 	assign HEX0 = sdram1_data_address[6:0];
@@ -73,6 +80,15 @@ module DE1_SoC (
 	assign LEDR[8] = sdram1_data_readdatavalid;
 	assign LEDR[7] = sdram1_data_read;
 	assign LEDR[6] = hps_reset;
+
+	input_edge cl (.clk(CLOCK_50), .in(~KEY[3]), .out(cursor_left));
+	input_edge cr (.clk(CLOCK_50), .in(~KEY[0]), .out(cursor_right));
+	input_edge cu (.clk(CLOCK_50), .in(~KEY[2]), .out(cursor_up));
+	input_edge cd (.clk(CLOCK_50), .in(~KEY[1]), .out(cursor_down));
+
+	input_edge cellt (.clk(CLOCK_50), .in(SW[0]), .out(cell_toggle));
+
+	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
 
 	soc_system hps (
 		.hps_0_f2h_sdram0_clock_clk			(CLOCK_50),	
@@ -155,16 +171,13 @@ module DE1_SoC (
 	CGL_Controller cgl (
 		.clk(CLOCK_50),
 		.reset(SW[9]),
-
-		.run_setup(SW[1]),
-		.cursor_left(~KEY[3]),
-		.cursor_right(~KEY[0]),
-		.cursor_up(~KEY[2]),
-		.cursor_down(~KEY[1]),
-		.cell_toggle(SW[0]),
-
+		.run_setup,
+		.cursor_left,
+		.cursor_right,
+		.cursor_up,
+		.cursor_down,
+		.cell_toggle,
 		.setup_suppress_update(),
-
 		.ddr3_address(sdram0_data_address), 
 		.ddr3_burstcount(sdram0_data_burstcount), 
 		.ddr3_waitrequest(sdram0_data_waitrequest), 
