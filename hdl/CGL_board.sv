@@ -45,6 +45,7 @@ module CGL_board #(
         full_out[0] = out[BUS_WIDTH:1];
     end
 
+    // TODO: Rewrite so that each memory goes to its own register which are then muxed to the outputs.
     always_ff @(posedge clk) begin
         if (sel) begin
             if (we) mem0[(wx / BUS_WIDTH)*HEIGHT + wy] <= in;

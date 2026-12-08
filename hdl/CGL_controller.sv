@@ -233,7 +233,8 @@ module CGL_controller #(
                         ns = SETUP;
                     else
                         ns = UPDATE;
-                end
+                end else
+                    ns = FB_WRITE;
             end
 
             default: begin

@@ -168,7 +168,7 @@ module DE1_SoC (
 		.clk_74
 	);
 
-	CGL_Controller cgl (
+	CGL_controller cgl (
 		.clk(CLOCK_50),
 		.reset(SW[9]),
 		.run_setup,

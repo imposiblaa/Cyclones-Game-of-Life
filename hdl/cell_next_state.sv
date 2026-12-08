@@ -3,8 +3,21 @@ module cell_next_state (out, cur, neighbors);
     input logic cur;
     input logic [7:0] neighbors;
 
+    logic [1:0] s0;
+    logic [1:0] s1;
+    logic [1:0] s2;
+    logic [1:0] s3;
+    logic [2:0] s4;
+    logic [2:0] s5;
     logic [3:0] num_neighbors;
-    assign num_neighbors = $countones(neighbors);
+
+    assign s0 = neighbors[0] + neighbors[1];
+    assign s1 = neighbors[2] + neighbors[3];
+    assign s2 = neighbors[4] + neighbors[5];
+    assign s3 = neighbors[6] + neighbors[7];
+    assign s4 = s0 + s1;
+    assign s5 = s2 + s3;
+    assign num_neighbors = s4 + s5;
 
     always_comb begin
         if(cur & (num_neighbors < 2 | num_neighbors > 3))
