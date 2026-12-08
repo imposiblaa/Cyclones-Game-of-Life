@@ -233,7 +233,7 @@ module CGL_fbwrite_testbench ();
         @(posedge clk);
 
         reset <= 1; @(posedge clk);
-        zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b0110, 4'b1010};
+        zoom <= 1; vx <= 4; vy <= 4; data_in <= '{4'b0110, 4'b0101};
         cx <= 5; cy <= 5;
         reset <= 0; @(posedge clk);
 

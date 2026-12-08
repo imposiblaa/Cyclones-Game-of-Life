@@ -146,7 +146,7 @@ module CGL_controller #(
             board_sel <= 0;
 
             fbwrite_vx <= WIDTH/2;
-            fbwrite_vy <= WIDTH/2;
+            fbwrite_vy <= HEIGHT/2;
             fbwrite_zoom <= 1;
         end else begin
             state <= ns;
@@ -277,7 +277,7 @@ module CGL_controller_testbench ();
 	logic 			            ddr3_write;
 
     // pulsar in the middle and a blinker in the corners
-    logic [0:15] board [0:15] = '{
+    logic [15:0] board [0:15] = '{
         16'b1100000000000001,
         16'b0000000000000000,
         16'b0000111000111000,
@@ -336,7 +336,7 @@ module CGL_controller_testbench ();
 
             for (int i=0; i<16; i++) begin
                 cursor_right <= 0; @(posedge clk);
-                cell_toggle <= board[j*2][i]; @(posedge clk);
+                cell_toggle <= board[j*2][15-i]; @(posedge clk);
                 cursor_right <= 1; cell_toggle <= 0; @(posedge clk);
             end
 
@@ -345,7 +345,7 @@ module CGL_controller_testbench ();
 
             for (int i=16; i>0; i=i-1) begin
                 cursor_left <= 0; @(posedge clk);
-                cell_toggle <= board[(j*2)+1][i-1]; @(posedge clk);
+                cell_toggle <= board[(j*2)+1][16-i]; @(posedge clk);
                 cursor_left <= 1; cell_toggle <= 0; @(posedge clk);
             end
 

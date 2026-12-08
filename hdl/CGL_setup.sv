@@ -21,7 +21,7 @@ module CGL_setup #(
 
     always_comb begin
         board_in = board_out;
-        board_in[BUS_WIDTH - 1 - cx % BUS_WIDTH] = ~board_out[BUS_WIDTH - 1 - cx % BUS_WIDTH];
+        board_in[cx % BUS_WIDTH] = ~board_out[cx % BUS_WIDTH];
         board_we = toggle;
     end
 
