@@ -131,7 +131,7 @@ module CGL_fbwrite #(
                 writes_left <= writes_left - 1;
 
             // If the fifo is empty and we've finished reading the game board into it then we must be done.
-            if (fifo_empty & fifo_wr_complete)
+            if (fifo_empty & fifo_wr_complete & ~fifo_wrreq)
                 complete <= 1;
         end
     end
