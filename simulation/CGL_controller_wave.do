@@ -33,8 +33,10 @@ add wave -noupdate -radix unsigned /CGL_controller_testbench/ddr3_burstcount
 add wave -noupdate /CGL_controller_testbench/ddr3_waitrequest
 add wave -noupdate -radix hexadecimal /CGL_controller_testbench/ddr3_writedata
 add wave -noupdate /CGL_controller_testbench/ddr3_write
+add wave -noupdate -divider Result
+add wave -noupdate -radix unsigned /CGL_controller_testbench/disp
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {1297031 ps} 0}
+WaveRestoreCursors {{Cursor 1} {9234858 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100

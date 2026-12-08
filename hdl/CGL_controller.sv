@@ -360,4 +360,36 @@ module CGL_controller_testbench ();
         $stop; @(posedge clk);
     end
 
+    logic [2:0] disp [20][20];
+    logic [6:0] tb_reads_left;
+    always_ff @(posedge clk) begin
+        if (CGL_controller_testbench.dut.state != CGL_controller_testbench.dut.ns)
+            tb_reads_left <= 0;
+
+        if (CGL_controller_testbench.dut.state == CGL_controller_testbench.dut.FB_WRITE) begin
+            if (tb_reads_left == 0) begin
+                tb_reads_left <= 81;
+            end
+
+            if (ddr3_write) begin
+                tb_reads_left <= tb_reads_left - 1;
+                for (int i=0; i<5; i++) begin
+                    case (ddr3_writedata[i*24+:24])
+                        24'h000000: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 0;
+                        24'hffffff: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 1;
+                        24'h0000ff: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 2;
+                        24'hff0000: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 3;
+                        24'h9aff9a: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 5;
+                        24'h2a5a2a: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 6;
+                    endcase
+                end
+            end
+
+            if (tb_reads_left == 1)
+                $stop;
+        end
+
+
+    end
+
 endmodule
