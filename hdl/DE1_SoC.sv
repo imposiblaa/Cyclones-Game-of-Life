@@ -132,9 +132,46 @@ module DE1_SoC (
 		.memory_oct_rzqin					(HPS_DDR3_RZQ)
 	);
 
-	VGA_Controller vga_driv (.clk_50(CLOCK_50), .reset(SW[0]), .VGA_R, .VGA_G, .VGA_B, .VGA_CLK, .VGA_SYNC_N, .VGA_BLANK_N, .VGA_VS, .VGA_HS, 
-	                         .ddr3_address(sdram1_data_address), .ddr3_burstcount(sdram1_data_burstcount), .ddr3_waitrequest(sdram1_data_waitrequest), 
-							 .ddr3_readdata(sdram1_data_readdata), .ddr3_readdatavalid(sdram1_data_readdatavalid), .ddr3_read(sdram1_data_read), .clk_74);
+	VGA_Controller vga_driv (
+		.clk_50(CLOCK_50),
+        .reset(SW[0]),
+        .VGA_R,
+        .VGA_G,
+        .VGA_B,
+        .VGA_CLK,
+        .VGA_SYNC_N,
+        .VGA_BLANK_N,
+        .VGA_VS,
+        .VGA_HS,
+	    .ddr3_address(sdram1_data_address),
+        .ddr3_burstcount(sdram1_data_burstcount),
+        .ddr3_waitrequest(sdram1_data_waitrequest), 
+		.ddr3_readdata(sdram1_data_readdata),
+        .ddr3_readdatavalid(sdram1_data_readdatavalid),
+        .ddr3_read(sdram1_data_read), 
+		.clk_74
+	);
+
+	CGL_Controller cgl (
+		.clk(CLOCK_50),
+		.reset(SW[9]),
+
+		.run_setup(SW[1]),
+		.cursor_left(~KEY[3]),
+		.cursor_right(~KEY[0]),
+		.cursor_up(~KEY[2]),
+		.cursor_down(~KEY[1]),
+		.cell_toggle(SW[0]),
+
+		.setup_suppress_update(),
+
+		.ddr3_address(sdram0_data_address), 
+		.ddr3_burstcount(sdram0_data_burstcount), 
+		.ddr3_waitrequest(sdram0_data_waitrequest), 
+		.ddr3_writedata(sdram0_data_writedata), 
+		.ddr3_byteenable(sdram0_data_byteenable), 
+		.ddr3_write(sdram0_data_write)
+	);
 
 endmodule
 
