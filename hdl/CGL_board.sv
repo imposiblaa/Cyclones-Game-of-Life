@@ -28,6 +28,13 @@ module CGL_board #(
     logic [BUS_WIDTH-1:0] mem0 [((WIDTH * HEIGHT) + BUS_WIDTH - 1) / BUS_WIDTH];
     logic [BUS_WIDTH-1:0] mem1 [((WIDTH * HEIGHT) + BUS_WIDTH - 1) / BUS_WIDTH];
 
+    logic [BUS_WIDTH-1:0] mem0_in;
+    logic [BUS_WIDTH-1:0] mem0_out;
+    logic [BUS_WIDTH-1:0] mem1_in;
+    logic [BUS_WIDTH-1:0] mem1_out;
+    logic                 mem0_we;
+    logic                 mem1_we;
+
     edge_cache #(.WIDTH(WIDTH / BUS_WIDTH), .HEIGHT(HEIGHT)) ec_left (.clk, .wx(left_wx), .wy, .rx(cache_rx), .ry, .we, .sel(sel), .in(left_in), .out(left_out));
     edge_cache #(.WIDTH(WIDTH / BUS_WIDTH), .HEIGHT(HEIGHT)) ec_right (.clk, .wx(right_wx), .wy, .rx(cache_rx), .ry, .we, .sel(sel), .in(right_in), .out(right_out));
 
@@ -43,21 +50,32 @@ module CGL_board #(
         cache_rx = (rx / BUS_WIDTH);
 
         full_out[0] = out[BUS_WIDTH:1];
+
+        mem0_in = in;
+        mem1_in = in;
+
+        if (sel) begin
+            mem0_we = we;
+            mem1_we = 0;
+            out[BUS_WIDTH:1] = mem1_out;
+            full_out[1] = mem0_out;
+        end else begin
+            mem0_we = 0;
+            mem1_we = we;
+            out[BUS_WIDTH:1] = mem0_out;
+            full_out[1] = mem1_out;
+        end
     end
 
     // TODO: Rewrite so that each memory goes to its own register which are then muxed to the outputs.
     always_ff @(posedge clk) begin
-        if (sel) begin
-            if (we) mem0[(wx / BUS_WIDTH)*HEIGHT + wy] <= in;
+        if (mem0_we) mem0[(wx / BUS_WIDTH)*HEIGHT + wy] <= mem0_in;
 
-            out[BUS_WIDTH:1] <= mem1[(rx / BUS_WIDTH)*HEIGHT + ry];
-            full_out[1] <= mem0[(rx / BUS_WIDTH)*HEIGHT + ry];
-        end else begin
-            if (we) mem1[(wx / BUS_WIDTH)*HEIGHT + wy] <= in;
+        mem0_out <= mem0[(rx/BUS_WIDTH)*HEIGHT + ry];
 
-            out[BUS_WIDTH:1] <= mem0[(rx / BUS_WIDTH)*HEIGHT + ry];
-            full_out[1] <= mem1[(rx / BUS_WIDTH)*HEIGHT + ry];
-        end
+        if (mem1_we) mem1[(wx / BUS_WIDTH)*HEIGHT + wy] <= mem1_in;
+
+        mem1_out <= mem1[(rx/BUS_WIDTH)*HEIGHT + ry];
     end
 endmodule
 

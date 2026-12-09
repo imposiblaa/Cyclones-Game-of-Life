@@ -150,7 +150,7 @@ module DE1_SoC (
 
 	VGA_Controller vga_driv (
 		.clk_50(CLOCK_50),
-        .reset(SW[0]),
+        .reset(SW[9]),
         .VGA_R,
         .VGA_G,
         .VGA_B,

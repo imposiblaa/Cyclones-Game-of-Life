@@ -122,7 +122,7 @@ module CGL_controller #(
         .cx,
         .cy,
         .vx(fbwrite_vx),
-        .vy(fbwrite_vx),
+        .vy(fbwrite_vy),
         .rx(fbwrite_rx),
         .ry(fbwrite_ry),
         .data_in(board_full_out),
@@ -147,7 +147,7 @@ module CGL_controller #(
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
-            fbwrite_zoom <= 1;
+            fbwrite_zoom <= 6;
         end else begin
             state <= ns;
 

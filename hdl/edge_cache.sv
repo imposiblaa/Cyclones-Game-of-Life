@@ -13,18 +13,38 @@ module edge_cache #(
     output logic out
 );
     logic c0 [WIDTH * HEIGHT];
+    logic c0_out;
+    logic c0_in;
+    logic c0_we;
+
     logic c1 [WIDTH * HEIGHT];
+    logic c1_out;
+    logic c1_in;
+    logic c1_we;
+
+    always_comb begin
+        c0_in = in;
+        c1_in = in;
+
+        if (sel) begin
+            c0_we = we;
+            c1_we = 0;
+            out = c1_out;
+        end else begin
+            c0_we = 0;
+            c1_we = we;
+            out = c0_out;
+        end
+    end
 
     always_ff @(posedge clk) begin
-        if (sel) begin
-            if (we) c0[(wx*HEIGHT) + wy] <= in;
+        if (c0_we) c0[(wx*HEIGHT) + wy] <= c0_in;
 
-            out <= c1[(rx*HEIGHT) + ry];
-        end else begin
-            if (we) c1[(wx*HEIGHT) + wy] <= in;
+        c0_out <= c0[(rx*HEIGHT) + ry];
 
-            out <= c0[(rx*HEIGHT) + ry];
-        end
+        if (c1_we) c1[(wx*HEIGHT) + wy] <= c1_in;
+
+        c1_out <= c1[(rx*HEIGHT) + ry];
     end
 
 
