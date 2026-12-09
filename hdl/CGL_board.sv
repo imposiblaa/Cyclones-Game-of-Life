@@ -45,8 +45,8 @@ module CGL_board #(
         out[0] = right_out;
         out[BUS_WIDTH+1] = left_out;
 
-        right_wx = (wx / BUS_WIDTH)-1;
-        left_wx = (wx / BUS_WIDTH)+1;
+        right_wx = (wx / BUS_WIDTH)+1;
+        left_wx = (wx / BUS_WIDTH)-1;
         cache_rx = (rx / BUS_WIDTH);
 
         full_out[0] = out[BUS_WIDTH:1];
@@ -71,11 +71,11 @@ module CGL_board #(
     always_ff @(posedge clk) begin
         if (mem0_we) mem0[(wx / BUS_WIDTH)*HEIGHT + wy] <= mem0_in;
 
-        mem0_out <= mem0[(rx/BUS_WIDTH)*HEIGHT + ry];
+        mem0_out <= mem0[(rx / BUS_WIDTH)*HEIGHT + ry];
 
         if (mem1_we) mem1[(wx / BUS_WIDTH)*HEIGHT + wy] <= mem1_in;
 
-        mem1_out <= mem1[(rx/BUS_WIDTH)*HEIGHT + ry];
+        mem1_out <= mem1[(rx / BUS_WIDTH)*HEIGHT + ry];
     end
 endmodule
 

@@ -147,7 +147,7 @@ module CGL_controller #(
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
-            fbwrite_zoom <= 6;
+            fbwrite_zoom <= 1;
         end else begin
             state <= ns;
 
@@ -278,26 +278,42 @@ module CGL_controller_testbench ();
 	logic 			            ddr3_write;
 
     // pulsar in the middle and a blinker in the corners
-    logic [15:0] board [0:15] = '{
-        16'b1100000000000001,
-        16'b0000000000000000,
-        16'b0000111000111000,
-        16'b0000000000000000,
-        16'b0010000101000010,
-        16'b0010000101000010,
-        16'b0010000101000010,
-        16'b0000111000111000,
-        16'b0000000000000000,
-        16'b0000111000111000,
-        16'b0010000101000010,
-        16'b0010000101000010,
-        16'b0010000101000010,
-        16'b0000000000000000,
-        16'b0000111000111000,
-        16'b0000000000000000
+    logic [31:0] board [0:31] = '{
+        32'b00010000000000000000000000000000,
+        32'b00001000000000000000000000000000,
+        32'b00111000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000,
+        32'b00000000000000000000000000000000
     };
 
-    CGL_controller #(.WIDTH(16), .HEIGHT(16), .RES_X(20), .RES_Y(20), .SUPPRESS_UPDATES(1)) dut (
+    CGL_controller #(.WIDTH(32), .HEIGHT(32), .RES_X(40), .RES_Y(40), .SUPPRESS_UPDATES(1)) dut (
         .clk,
         .reset,
         .run_setup,
@@ -325,27 +341,27 @@ module CGL_controller_testbench ();
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------
-        repeat(33) @(posedge clk);
+        repeat(130) @(posedge clk);
 
 
         // Write initial board state ----------------------------------------------------------
-        cursor_left <= 1; cursor_up <= 1; repeat(8) @(posedge clk);
+        cursor_left <= 1; cursor_up <= 1; repeat(16) @(posedge clk);
 
         cell_toggle <= 0; cursor_left <= 0; cursor_up <= 0; @(posedge clk);
-        for (int j=0; j<8; j++) begin
+        for (int j=0; j<16; j++) begin
 
-            for (int i=0; i<16; i++) begin
+            for (int i=0; i<32; i++) begin
                 cursor_right <= 0; @(posedge clk);
-                cell_toggle <= board[j*2][15-i]; @(posedge clk);
+                cell_toggle <= board[j*2][31-i]; @(posedge clk);
                 cursor_right <= 1; cell_toggle <= 0; @(posedge clk);
             end
 
             cursor_right <= 0; cursor_down <= 1; cell_toggle <= 0; @(posedge clk);
             cursor_down <= 0; @(posedge clk);
 
-            for (int i=16; i>0; i=i-1) begin
+            for (int i=32; i>0; i=i-1) begin
                 cursor_left <= 0; @(posedge clk);
-                cell_toggle <= board[(j*2)+1][16-i]; @(posedge clk);
+                cell_toggle <= board[(j*2)+1][32-i]; @(posedge clk);
                 cursor_left <= 1; cell_toggle <= 0; @(posedge clk);
             end
 
@@ -355,38 +371,35 @@ module CGL_controller_testbench ();
 
 
         // Start simulation ------------------------------------------------------------------
-        run_setup <= 0; repeat(512) @(posedge clk);
+        run_setup <= 0; repeat(204800) @(posedge clk);
 
         $stop; @(posedge clk);
     end
 
-    logic [2:0] disp [20][20];
-    logic [6:0] tb_reads_left;
+    logic [2:0] disp [40][40];
+    logic [8:0] tb_reads_left;
     always_ff @(posedge clk) begin
         if (CGL_controller_testbench.dut.state != CGL_controller_testbench.dut.ns)
             tb_reads_left <= 0;
 
         if (CGL_controller_testbench.dut.state == CGL_controller_testbench.dut.FB_WRITE) begin
             if (tb_reads_left == 0) begin
-                tb_reads_left <= 81;
+                tb_reads_left <= 321;
             end
 
             if (ddr3_write) begin
                 tb_reads_left <= tb_reads_left - 1;
                 for (int i=0; i<5; i++) begin
                     case (ddr3_writedata[i*24+:24])
-                        24'h000000: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 0;
-                        24'hffffff: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 1;
-                        24'h0000ff: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 2;
-                        24'hff0000: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 3;
-                        24'h9aff9a: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 5;
-                        24'h2a5a2a: disp[(81-tb_reads_left)/4][i+5*((81-tb_reads_left)%4)] = 6;
+                        24'h000000: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 0;
+                        24'hffffff: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 1;
+                        24'h0000ff: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 2;
+                        24'hff0000: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 3;
+                        24'h9aff9a: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 5;
+                        24'h2a5a2a: disp[(321-tb_reads_left)/8][i+5*((321-tb_reads_left)%8)] = 6;
                     endcase
                 end
             end
-
-            if (tb_reads_left == 1)
-                $stop;
         end
 
 
