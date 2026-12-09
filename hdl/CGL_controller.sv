@@ -6,7 +6,9 @@ module CGL_controller #(
     parameter int PARALLELISM = 8,
 
     parameter int RES_X = 1280,
-    parameter int RES_Y = 720
+    parameter int RES_Y = 720,
+
+    parameter SUPPRESS_UPDATES = 0
 ) (
     input  logic clk,
     input  logic reset,
@@ -17,8 +19,6 @@ module CGL_controller #(
     input  logic cursor_up,
     input  logic cursor_down,
     input  logic cell_toggle,
-
-    input  logic setup_suppress_update,
 
 	output logic [27:0]  ddr3_address, 
 	output logic [7:0]   ddr3_burstcount, 
@@ -198,7 +198,7 @@ module CGL_controller #(
                 board_rx = cx;
                 board_ry = cy;
 
-                if (setup_we & ~setup_suppress_update)
+                if ((setup_we | cursor_left | cursor_right | cursor_up | cursor_down) & ~SUPPRESS_UPDATES)
                     ns = FB_WRITE;
                 else if (run_setup)
                     ns = SETUP;
@@ -297,7 +297,7 @@ module CGL_controller_testbench ();
         16'b0000000000000000
     };
 
-    CGL_controller #(.WIDTH(16), .HEIGHT(16), .RES_X(20), .RES_Y(20)) dut (
+    CGL_controller #(.WIDTH(16), .HEIGHT(16), .RES_X(20), .RES_Y(20), .SUPPRESS_UPDATES(1)) dut (
         .clk,
         .reset,
         .run_setup,
@@ -306,7 +306,6 @@ module CGL_controller_testbench ();
         .cursor_up,
         .cursor_down,
         .cell_toggle,
-        .setup_suppress_update,
         .ddr3_address,
         .ddr3_burstcount,
         .ddr3_waitrequest,
@@ -322,7 +321,7 @@ module CGL_controller_testbench ();
     initial begin
         @(posedge clk);
         reset <= 1; run_setup <= 1; @(posedge clk);
-        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; setup_suppress_update <= 1; ddr3_waitrequest <= 0;
+        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; ddr3_waitrequest <= 0;
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------

@@ -83,8 +83,8 @@ module DE1_SoC (
 
 	input_edge cl (.clk(CLOCK_50), .in(~KEY[3]), .out(cursor_left));
 	input_edge cr (.clk(CLOCK_50), .in(~KEY[0]), .out(cursor_right));
-	input_edge cu (.clk(CLOCK_50), .in(~KEY[2]), .out(cursor_up));
-	input_edge cd (.clk(CLOCK_50), .in(~KEY[1]), .out(cursor_down));
+	input_edge cu (.clk(CLOCK_50), .in(~KEY[1]), .out(cursor_up));
+	input_edge cd (.clk(CLOCK_50), .in(~KEY[2]), .out(cursor_down));
 
 	input_edge cellt (.clk(CLOCK_50), .in(SW[0]), .out(cell_toggle));
 
@@ -177,7 +177,6 @@ module DE1_SoC (
 		.cursor_up,
 		.cursor_down,
 		.cell_toggle,
-		.setup_suppress_update(),
 		.ddr3_address(sdram0_data_address), 
 		.ddr3_burstcount(sdram0_data_burstcount), 
 		.ddr3_waitrequest(sdram0_data_waitrequest), 
