@@ -14,11 +14,14 @@ module CGL_controller #(
     input  logic reset,
 
     input  logic run_setup,
-    input  logic cursor_left,
-    input  logic cursor_right,
-    input  logic cursor_up,
-    input  logic cursor_down,
+    input  logic left,
+    input  logic right,
+    input  logic up,
+    input  logic down,
     input  logic cell_toggle,
+    input  logic zoom_in,
+    input  logic zoom_out,
+    input  logic move_screen,
 
 	output logic [27:0]  ddr3_address, 
 	output logic [7:0]   ddr3_burstcount, 
@@ -62,7 +65,11 @@ module CGL_controller #(
     logic [$clog2(HEIGHT)-1:0] cy;
 
     logic [PARALLELISM-1:0] setup_out;
-    logic                 setup_we;
+    logic                   setup_we;
+    logic                   cursor_left;
+    logic                   cursor_right;
+    logic                   cursor_up;
+    logic                   cursor_down;
 
     logic [$clog2(WIDTH)-1:0]  clear_x;
     logic [$clog2(HEIGHT)-1:0] clear_y;
@@ -147,11 +154,18 @@ module CGL_controller #(
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
-            fbwrite_zoom <= 1;
+            fbwrite_zoom <= 6;
         end else begin
             state <= ns;
 
             if (ns == UPDATE & state != UPDATE) board_sel = ~board_sel;
+
+            fbwrite_zoom <= fbwrite_zoom + zoom_in - zoom_out;
+
+            if (move_screen) begin
+                fbwrite_vx <= fbwrite_vx + right - left;
+                fbwrite_vy <= fbwrite_vy - up + down;
+            end
 
             if (state == CLEAR) begin
                 clear_x <= clear_x + PARALLELISM;
@@ -173,6 +187,19 @@ module CGL_controller #(
         setup_reset = reset; // Keeping these separate just in case
         updater_reset = reset | state != UPDATE;
         fbwrite_reset = reset | state != FB_WRITE;
+
+        if (~move_screen) begin
+            cursor_left = left;
+            cursor_right = right;
+            cursor_up = up;
+            cursor_down = down;
+        end else begin
+            cursor_left = 0;
+            cursor_right = 0;
+            cursor_up = 0;
+            cursor_down = 0;
+        end
+
         case (state)
             UPDATE: begin
                 board_in = updater_out;
@@ -262,10 +289,10 @@ module CGL_controller_testbench ();
     logic reset;
 
     logic run_setup;
-    logic cursor_left;
-    logic cursor_right;
-    logic cursor_up;
-    logic cursor_down;
+    logic left;
+    logic right;
+    logic up;
+    logic down;
     logic cell_toggle;
 
     logic setup_suppress_update;
@@ -317,10 +344,10 @@ module CGL_controller_testbench ();
         .clk,
         .reset,
         .run_setup,
-        .cursor_left,
-        .cursor_right,
-        .cursor_up,
-        .cursor_down,
+        .left,
+        .right,
+        .up,
+        .down,
         .cell_toggle,
         .ddr3_address,
         .ddr3_burstcount,
@@ -337,7 +364,7 @@ module CGL_controller_testbench ();
     initial begin
         @(posedge clk);
         reset <= 1; run_setup <= 1; @(posedge clk);
-        cursor_left <= 0; cursor_right <= 0; cursor_up <= 0; cursor_down <= 0; ddr3_waitrequest <= 0;
+        left <= 0; right <= 0; up <= 0; down <= 0; ddr3_waitrequest <= 0;
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------
@@ -345,28 +372,28 @@ module CGL_controller_testbench ();
 
 
         // Write initial board state ----------------------------------------------------------
-        cursor_left <= 1; cursor_up <= 1; repeat(16) @(posedge clk);
+        left <= 1; up <= 1; repeat(16) @(posedge clk);
 
-        cell_toggle <= 0; cursor_left <= 0; cursor_up <= 0; @(posedge clk);
+        cell_toggle <= 0; left <= 0; up <= 0; @(posedge clk);
         for (int j=0; j<16; j++) begin
 
             for (int i=0; i<32; i++) begin
-                cursor_right <= 0; @(posedge clk);
+                right <= 0; @(posedge clk);
                 cell_toggle <= board[j*2][31-i]; @(posedge clk);
-                cursor_right <= 1; cell_toggle <= 0; @(posedge clk);
+                right <= 1; cell_toggle <= 0; @(posedge clk);
             end
 
-            cursor_right <= 0; cursor_down <= 1; cell_toggle <= 0; @(posedge clk);
-            cursor_down <= 0; @(posedge clk);
+            right <= 0; down <= 1; cell_toggle <= 0; @(posedge clk);
+            down <= 0; @(posedge clk);
 
             for (int i=32; i>0; i=i-1) begin
-                cursor_left <= 0; @(posedge clk);
+                left <= 0; @(posedge clk);
                 cell_toggle <= board[(j*2)+1][32-i]; @(posedge clk);
-                cursor_left <= 1; cell_toggle <= 0; @(posedge clk);
+                left <= 1; cell_toggle <= 0; @(posedge clk);
             end
 
-            cursor_left <= 0; cursor_down <= 1; cell_toggle <= 0; @(posedge clk);
-            cursor_down <= 0; @(posedge clk);
+            left <= 0; down <= 1; cell_toggle <= 0; @(posedge clk);
+            down <= 0; @(posedge clk);
         end
 
 

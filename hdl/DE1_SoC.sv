@@ -6,6 +6,7 @@ module DE1_SoC (
     output logic 		VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS,
 	input  logic [3:0] 	KEY,
 	input  logic [9:0] 	SW,
+	input  logic [35:0] GPIO_0,
 
 	output logic [14:0] HPS_DDR3_ADDR,
 	output logic [2:0] 	HPS_DDR3_BA,
@@ -64,6 +65,9 @@ module DE1_SoC (
 	logic           cursor_up;
 	logic           cursor_down;
 	logic           cell_toggle;
+	logic           zoom_in;
+	logic           zoom_out;
+	logic           move_screen;
 	logic           run_setup;
 
 	logic [7:0]     fifo_usedw;
@@ -86,7 +90,10 @@ module DE1_SoC (
 	input_edge cu (.clk(CLOCK_50), .in(~KEY[1]), .out(cursor_up));
 	input_edge cd (.clk(CLOCK_50), .in(~KEY[2]), .out(cursor_down));
 
-	input_edge cellt (.clk(CLOCK_50), .in(SW[0]), .out(cell_toggle));
+	input_edge cellt (.clk(CLOCK_50), .in(GPIO_0[32]), .out(cell_toggle));
+	input_edge zi (.clk(CLOCK_50), .in(GPIO_0[33]), .out(zoom_in));
+	input_edge zo (.clk(CLOCK_50), .in(GPIO_0[34]), .out(zoom_out));
+	safe_input mvsc (.clk(CLOCK_50), .in(GPIO_0[35]), .out(move_screen));
 
 	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
 
@@ -172,11 +179,14 @@ module DE1_SoC (
 		.clk(CLOCK_50),
 		.reset(SW[9]),
 		.run_setup,
-		.cursor_left,
-		.cursor_right,
-		.cursor_up,
-		.cursor_down,
+		.left(cursor_left),
+		.right(cursor_right),
+		.up(cursor_up),
+		.down(cursor_down),
 		.cell_toggle,
+		.zoom_in,
+		.zoom_out,
+		.move_screen,
 		.ddr3_address(sdram0_data_address), 
 		.ddr3_burstcount(sdram0_data_burstcount), 
 		.ddr3_waitrequest(sdram0_data_waitrequest), 
