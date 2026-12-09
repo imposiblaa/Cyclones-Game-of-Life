@@ -7,7 +7,9 @@ module CGL_fbwrite #(
     parameter int RES_X = 1280,
     parameter int RES_Y = 720,
 
-    parameter int CRIT_ZOOM = (HEIGHT + RES_Y - 1) / RES_Y // Number of zoom levels where each pixel represents more than 1 cell
+    parameter int CRIT_ZOOM = (HEIGHT + RES_Y - 1) / RES_Y, // Number of zoom levels where each pixel represents more than 1 cell
+
+    parameter int START_ADDR = 16'h100
 ) (
     input  logic                        clk,
     input  logic                        reset,
@@ -123,7 +125,7 @@ module CGL_fbwrite #(
                 queue_write <= 0;
                 writes_left <= fifo_usedw;
                 ddr3_burstcount <= fifo_usedw;
-                ddr3_address <= px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw; // TODO: Fix addressing
+                ddr3_address <= START_ADDR + px_y * ((RES_X + 5/2)/5) + (px_x/5) - fifo_usedw; // TODO: Fix addressing
             end
 
             // If we are in the middle of a write and the ddr3 is ready to accept a value, we have one less write to perform in this burst
