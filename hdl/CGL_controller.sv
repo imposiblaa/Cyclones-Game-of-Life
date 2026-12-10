@@ -8,7 +8,9 @@ module CGL_controller #(
     parameter int RES_X = 1280,
     parameter int RES_Y = 720,
 
-    parameter SUPPRESS_UPDATES = 0
+    parameter SUPPRESS_UPDATES = 0,
+
+    parameter int INITIAL_ZOOM = 6
 ) (
     input  logic clk,
     input  logic reset,
@@ -154,7 +156,7 @@ module CGL_controller #(
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
-            fbwrite_zoom <= 6;
+            fbwrite_zoom <= INITIAL_ZOOM;
         end else begin
             state <= ns;
 
@@ -294,6 +296,9 @@ module CGL_controller_testbench ();
     logic up;
     logic down;
     logic cell_toggle;
+    logic move_screen;
+    logic zoom_in;
+    logic zoom_out;
 
     logic setup_suppress_update;
 
@@ -340,7 +345,7 @@ module CGL_controller_testbench ();
         32'b00000000000000000000000000000000
     };
 
-    CGL_controller #(.WIDTH(32), .HEIGHT(32), .RES_X(40), .RES_Y(40), .SUPPRESS_UPDATES(1)) dut (
+    CGL_controller #(.WIDTH(32), .HEIGHT(32), .RES_X(40), .RES_Y(40), .SUPPRESS_UPDATES(1), .INITIAL_ZOOM(3)) dut (
         .clk,
         .reset,
         .run_setup,
@@ -349,6 +354,9 @@ module CGL_controller_testbench ();
         .up,
         .down,
         .cell_toggle,
+        .move_screen,
+        .zoom_in,
+        .zoom_out,
         .ddr3_address,
         .ddr3_burstcount,
         .ddr3_waitrequest,
@@ -364,7 +372,7 @@ module CGL_controller_testbench ();
     initial begin
         @(posedge clk);
         reset <= 1; run_setup <= 1; @(posedge clk);
-        left <= 0; right <= 0; up <= 0; down <= 0; ddr3_waitrequest <= 0;
+        left <= 0; right <= 0; up <= 0; down <= 0; ddr3_waitrequest <= 0; zoom_in <= 0; zoom_out <= 0; move_screen <= 0;
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------

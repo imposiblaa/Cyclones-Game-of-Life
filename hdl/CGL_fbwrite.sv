@@ -56,6 +56,9 @@ module CGL_fbwrite #(
     logic                       fifo_wr_complete;
     logic                       draw_cursor;
 
+    logic [$clog2(WIDTH)-1:0]   old_rx;
+    logic [$clog2(HEIGHT)-1:0]  old_ry;
+
     FBLINE_FIFO lfifo (.clock(clk), .data(px_reg), .rdreq(fifo_rdreq), .sclr(fifo_sclr), .wrreq(fifo_wrreq),
                        .empty(fifo_empty), .full(fifo_full), .q(ddr3_writedata), .usedw(fifo_usedw));
 
@@ -75,6 +78,8 @@ module CGL_fbwrite #(
         end else if (~complete) begin
     
             fifo_sclr <= 0;
+            old_rx <= rx;
+            old_ry <= ry;
 
             // =================( READ FROM THE BOARD )========================================================================================
 
@@ -144,7 +149,7 @@ module CGL_fbwrite #(
         ddr3_write = writes_left != 0 & ~complete;
 
         // Determine the color of the current cell depending on its new and old states
-        casez ({draw_cursor, data_in[1][rx % BUS_WIDTH], data_in[0][rx % BUS_WIDTH]})
+        casez ({draw_cursor, data_in[1][old_rx % BUS_WIDTH], data_in[0][old_rx % BUS_WIDTH]})
             3'b1?1: px_newdata = 24'h9aff9a; // alive cell w/ cursor
             3'b1?0: px_newdata = 24'h2a5a2a; // dead cell w/ cursor
             3'b000: px_newdata = 24'h000000; // dead cell
