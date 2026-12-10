@@ -1,0 +1,5 @@
+fatload mmc 0:1 $loadaddr output_file.rbf
+fpga load 0 $loadaddr $filesize
+bridge enable
+dcache off
+fatload mmc 0:1 300000 patterns.bin
