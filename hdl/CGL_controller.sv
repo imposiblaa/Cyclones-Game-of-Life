@@ -225,7 +225,7 @@ module CGL_controller #(
                 board_rx = cx;
                 board_ry = cy;
 
-                if ((setup_we | cursor_left | cursor_right | cursor_up | cursor_down) & ~SUPPRESS_UPDATES)
+                if ((setup_we | left | right | up | down | zoom_in | zoom_out) & ~SUPPRESS_UPDATES)
                     ns = FB_WRITE;
                 else if (run_setup)
                     ns = SETUP;
