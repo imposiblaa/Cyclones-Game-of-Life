@@ -90,10 +90,10 @@ module DE1_SoC (
 	input_edge cu (.clk(CLOCK_50), .in(~KEY[1]), .out(cursor_up));
 	input_edge cd (.clk(CLOCK_50), .in(~KEY[2]), .out(cursor_down));
 
-	input_edge cellt (.clk(CLOCK_50), .in(GPIO_0[32]), .out(cell_toggle));
-	input_edge zi (.clk(CLOCK_50), .in(GPIO_0[33]), .out(zoom_in));
-	input_edge zo (.clk(CLOCK_50), .in(GPIO_0[34]), .out(zoom_out));
-	safe_input mvsc (.clk(CLOCK_50), .in(GPIO_0[35]), .out(move_screen));
+	input_edge cellt (.clk(CLOCK_50), .in(~GPIO_0[32]), .out(cell_toggle));
+	input_edge zi (.clk(CLOCK_50), .in(~GPIO_0[33]), .out(zoom_in));
+	input_edge zo (.clk(CLOCK_50), .in(~GPIO_0[34]), .out(zoom_out));
+	safe_input mvsc (.clk(CLOCK_50), .in(~GPIO_0[35]), .out(move_screen));
 
 	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
 
