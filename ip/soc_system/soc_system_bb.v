@@ -54,7 +54,14 @@ module soc_system (
 	memory_mem_dqs_n,
 	memory_mem_odt,
 	memory_mem_dm,
-	memory_oct_rzqin);	
+	memory_oct_rzqin,
+	hps_0_f2h_sdram2_clock_clk,
+	hps_0_f2h_sdram2_data_address,
+	hps_0_f2h_sdram2_data_burstcount,
+	hps_0_f2h_sdram2_data_waitrequest,
+	hps_0_f2h_sdram2_data_readdata,
+	hps_0_f2h_sdram2_data_readdatavalid,
+	hps_0_f2h_sdram2_data_read);	
 
 	input		hps_0_f2h_sdram0_clock_clk;
 	input	[27:0]	hps_0_f2h_sdram0_data_address;
@@ -111,4 +118,11 @@ module soc_system (
 	output		memory_mem_odt;
 	output	[3:0]	memory_mem_dm;
 	input		memory_oct_rzqin;
+	input		hps_0_f2h_sdram2_clock_clk;
+	input	[29:0]	hps_0_f2h_sdram2_data_address;
+	input	[7:0]	hps_0_f2h_sdram2_data_burstcount;
+	output		hps_0_f2h_sdram2_data_waitrequest;
+	output	[31:0]	hps_0_f2h_sdram2_data_readdata;
+	output		hps_0_f2h_sdram2_data_readdatavalid;
+	input		hps_0_f2h_sdram2_data_read;
 endmodule

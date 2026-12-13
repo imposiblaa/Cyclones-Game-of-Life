@@ -18,6 +18,13 @@ module soc_system (
 		output wire [127:0] hps_0_f2h_sdram1_data_readdata,      //                       .readdata
 		output wire         hps_0_f2h_sdram1_data_readdatavalid, //                       .readdatavalid
 		input  wire         hps_0_f2h_sdram1_data_read,          //                       .read
+		input  wire         hps_0_f2h_sdram2_clock_clk,          // hps_0_f2h_sdram2_clock.clk
+		input  wire [29:0]  hps_0_f2h_sdram2_data_address,       //  hps_0_f2h_sdram2_data.address
+		input  wire [7:0]   hps_0_f2h_sdram2_data_burstcount,    //                       .burstcount
+		output wire         hps_0_f2h_sdram2_data_waitrequest,   //                       .waitrequest
+		output wire [31:0]  hps_0_f2h_sdram2_data_readdata,      //                       .readdata
+		output wire         hps_0_f2h_sdram2_data_readdatavalid, //                       .readdatavalid
+		input  wire         hps_0_f2h_sdram2_data_read,          //                       .read
 		output wire         hps_0_h2f_reset_reset_n,             //        hps_0_h2f_reset.reset_n
 		inout  wire         hps_0_hps_io_hps_io_sdio_inst_CMD,   //           hps_0_hps_io.hps_io_sdio_inst_CMD
 		inout  wire         hps_0_hps_io_hps_io_sdio_inst_D0,    //                       .hps_io_sdio_inst_D0
@@ -119,7 +126,14 @@ module soc_system (
 		.f2h_sdram1_WAITREQUEST   (hps_0_f2h_sdram1_data_waitrequest),   //                 .waitrequest
 		.f2h_sdram1_READDATA      (hps_0_f2h_sdram1_data_readdata),      //                 .readdata
 		.f2h_sdram1_READDATAVALID (hps_0_f2h_sdram1_data_readdatavalid), //                 .readdatavalid
-		.f2h_sdram1_READ          (hps_0_f2h_sdram1_data_read)           //                 .read
+		.f2h_sdram1_READ          (hps_0_f2h_sdram1_data_read),          //                 .read
+		.f2h_sdram2_clk           (hps_0_f2h_sdram2_clock_clk),          // f2h_sdram2_clock.clk
+		.f2h_sdram2_ADDRESS       (hps_0_f2h_sdram2_data_address),       //  f2h_sdram2_data.address
+		.f2h_sdram2_BURSTCOUNT    (hps_0_f2h_sdram2_data_burstcount),    //                 .burstcount
+		.f2h_sdram2_WAITREQUEST   (hps_0_f2h_sdram2_data_waitrequest),   //                 .waitrequest
+		.f2h_sdram2_READDATA      (hps_0_f2h_sdram2_data_readdata),      //                 .readdata
+		.f2h_sdram2_READDATAVALID (hps_0_f2h_sdram2_data_readdatavalid), //                 .readdatavalid
+		.f2h_sdram2_READ          (hps_0_f2h_sdram2_data_read)           //                 .read
 	);
 
 endmodule

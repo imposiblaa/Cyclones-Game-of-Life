@@ -60,6 +60,16 @@
    internal="hps_0.f2h_sdram1_data"
    type="avalon"
    dir="end" />
+ <interface
+   name="hps_0_f2h_sdram2_clock"
+   internal="hps_0.f2h_sdram2_clock"
+   type="clock"
+   dir="end" />
+ <interface
+   name="hps_0_f2h_sdram2_data"
+   internal="hps_0.f2h_sdram2_data"
+   type="avalon"
+   dir="end" />
  <interface name="hps_0_f2h_stm_hw_events" internal="hps_0.f2h_stm_hw_events" />
  <interface name="hps_0_f2h_warm_reset_req" internal="hps_0.f2h_warm_reset_req" />
  <interface name="hps_0_h2f_cold_reset" internal="hps_0.h2f_cold_reset" />
@@ -174,7 +184,7 @@
   <parameter name="F2H_AXI_CLOCK_FREQ" value="100" />
   <parameter name="F2H_SDRAM0_CLOCK_FREQ" value="0" />
   <parameter name="F2H_SDRAM1_CLOCK_FREQ" value="0" />
-  <parameter name="F2H_SDRAM2_CLOCK_FREQ" value="100" />
+  <parameter name="F2H_SDRAM2_CLOCK_FREQ" value="0" />
   <parameter name="F2H_SDRAM3_CLOCK_FREQ" value="100" />
   <parameter name="F2H_SDRAM4_CLOCK_FREQ" value="100" />
   <parameter name="F2H_SDRAM5_CLOCK_FREQ" value="100" />
@@ -185,8 +195,8 @@
   <parameter name="F2SCLK_SDRAMCLK_Enable" value="false" />
   <parameter name="F2SCLK_SDRAMCLK_FREQ" value="0" />
   <parameter name="F2SCLK_WARMRST_Enable" value="false" />
-  <parameter name="F2SDRAM_Type">Avalon-MM Write-Only,Avalon-MM Read-Only</parameter>
-  <parameter name="F2SDRAM_Width" value="128,128" />
+  <parameter name="F2SDRAM_Type">Avalon-MM Write-Only,Avalon-MM Read-Only,Avalon-MM Read-Only</parameter>
+  <parameter name="F2SDRAM_Width" value="128,128,32" />
   <parameter name="F2SINTERRUPT_Enable" value="false" />
   <parameter name="F2S_Width" value="0" />
   <parameter name="FIX_READ_LATENCY" value="8" />

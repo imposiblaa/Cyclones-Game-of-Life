@@ -25,6 +25,13 @@ module soc_system_hps_0 #(
 		output wire         f2h_sdram1_READDATAVALID, //                 .readdatavalid
 		input  wire         f2h_sdram1_READ,          //                 .read
 		input  wire         f2h_sdram1_clk,           // f2h_sdram1_clock.clk
+		input  wire [29:0]  f2h_sdram2_ADDRESS,       //  f2h_sdram2_data.address
+		input  wire [7:0]   f2h_sdram2_BURSTCOUNT,    //                 .burstcount
+		output wire         f2h_sdram2_WAITREQUEST,   //                 .waitrequest
+		output wire [31:0]  f2h_sdram2_READDATA,      //                 .readdata
+		output wire         f2h_sdram2_READDATAVALID, //                 .readdatavalid
+		input  wire         f2h_sdram2_READ,          //                 .read
+		input  wire         f2h_sdram2_clk,           // f2h_sdram2_clock.clk
 		output wire [14:0]  mem_a,                    //           memory.mem_a
 		output wire [2:0]   mem_ba,                   //                 .mem_ba
 		output wire         mem_ck,                   //                 .mem_ck
@@ -108,7 +115,14 @@ module soc_system_hps_0 #(
 		.f2h_sdram1_READDATA      (f2h_sdram1_READDATA),      //                 .readdata
 		.f2h_sdram1_READDATAVALID (f2h_sdram1_READDATAVALID), //                 .readdatavalid
 		.f2h_sdram1_READ          (f2h_sdram1_READ),          //                 .read
-		.f2h_sdram1_clk           (f2h_sdram1_clk)            // f2h_sdram1_clock.clk
+		.f2h_sdram1_clk           (f2h_sdram1_clk),           // f2h_sdram1_clock.clk
+		.f2h_sdram2_ADDRESS       (f2h_sdram2_ADDRESS),       //  f2h_sdram2_data.address
+		.f2h_sdram2_BURSTCOUNT    (f2h_sdram2_BURSTCOUNT),    //                 .burstcount
+		.f2h_sdram2_WAITREQUEST   (f2h_sdram2_WAITREQUEST),   //                 .waitrequest
+		.f2h_sdram2_READDATA      (f2h_sdram2_READDATA),      //                 .readdata
+		.f2h_sdram2_READDATAVALID (f2h_sdram2_READDATAVALID), //                 .readdatavalid
+		.f2h_sdram2_READ          (f2h_sdram2_READ),          //                 .read
+		.f2h_sdram2_clk           (f2h_sdram2_clk)            // f2h_sdram2_clock.clk
 	);
 
 	soc_system_hps_0_hps_io hps_io (
