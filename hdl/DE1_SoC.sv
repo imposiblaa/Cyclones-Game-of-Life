@@ -58,6 +58,12 @@ module DE1_SoC (
 	logic [127:0] 	sdram1_data_readdata; 
 	logic 			sdram1_data_readdatavalid; 
 	logic 			sdram1_data_read; 
+	logic [29:0] 	sdram2_data_address;
+	logic [7:0] 	sdram2_data_burstcount; 
+	logic 			sdram2_data_waitrequest; 
+	logic [31:0] 	sdram2_data_readdata; 
+	logic 			sdram2_data_readdatavalid; 
+	logic 			sdram2_data_read; 
 	logic 			hps_reset;
 
 	logic           cursor_left;
@@ -69,10 +75,11 @@ module DE1_SoC (
 	logic           zoom_out;
 	logic           move_screen;
 	logic           run_setup;
+	logic           pat_rd;
+	logic           pat_avail;
 
 	logic [7:0]     fifo_usedw;
 	// Default values, turns off the HEX displays
-	assign HEX0 = sdram1_data_address[6:0];
 	assign HEX1 = sdram1_data_address[13:7];
 	assign HEX2 = sdram1_data_address[20:14];
 	assign HEX3 = sdram1_data_address[27:21];
@@ -94,8 +101,11 @@ module DE1_SoC (
 	input_edge zi (.clk(CLOCK_50), .in(~GPIO_0[33]), .out(zoom_in));
 	input_edge zo (.clk(CLOCK_50), .in(~GPIO_0[34]), .out(zoom_out));
 	safe_input mvsc (.clk(CLOCK_50), .in(~GPIO_0[35]), .out(move_screen));
+	input_edge prd (.clk(CLOCK_50), .in(SW[3]), .out(pat_rd));
 
 	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
+
+	seg7_Driver(.out(HEX0[6:0]), .num_in(pat_avail));
 
 	soc_system hps (
 		.hps_0_f2h_sdram0_clock_clk			(CLOCK_50),	
@@ -112,6 +122,12 @@ module DE1_SoC (
 		.hps_0_f2h_sdram1_data_readdata		(sdram1_data_readdata),
 		.hps_0_f2h_sdram1_data_readdatavalid(sdram1_data_readdatavalid),
 		.hps_0_f2h_sdram1_data_read			(sdram1_data_read),
+		.hps_0_f2h_sdram2_data_address		(sdram2_data_address),
+		.hps_0_f2h_sdram2_data_burstcount	(sdram2_data_burstcount),
+		.hps_0_f2h_sdram2_data_waitrequest	(sdram2_data_waitrequest),
+		.hps_0_f2h_sdram2_data_readdata		(sdram2_data_readdata),
+		.hps_0_f2h_sdram2_data_readdatavalid(sdram2_data_readdatavalid),
+		.hps_0_f2h_sdram2_data_read			(sdram2_data_read),
 		.hps_0_h2f_reset_reset_n			(hps_reset),
 		.hps_0_hps_io_hps_io_sdio_inst_CMD	(HPS_SD_CMD),   
 		.hps_0_hps_io_hps_io_sdio_inst_D0	(HPS_SD_DATA[0]),    

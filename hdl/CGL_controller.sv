@@ -24,19 +24,29 @@ module CGL_controller #(
     input  logic zoom_in,
     input  logic zoom_out,
     input  logic move_screen,
+    input  logic pat_read,
+    output logic [3:0] pat_avail,
 
 	output logic [27:0]  ddr3_address, 
 	output logic [7:0]   ddr3_burstcount, 
 	input  logic 	     ddr3_waitrequest, 
 	output logic [127:0] ddr3_writedata, 
 	output logic [15:0]  ddr3_byteenable, 
-	output logic 		 ddr3_write
+	output logic 		 ddr3_write,
+
+    output logic [29:0]  sd_address,
+    output logic [7:0]   sd_burstcount,
+    input  logic         sd_waitrequest,
+    input  logic [31:0]  sd_readdata,
+    input  logic         sd_readdatavalid,
+    output logic         sd_read
 );
-    typedef enum logic [1:0] {
-        SETUP    = 2'b00,
-        FB_WRITE = 2'b01,
-        UPDATE   = 2'b10,
-        CLEAR    = 2'b11
+    typedef enum logic [2:0] {
+        SETUP    = 3'b000,
+        FB_WRITE = 3'b001,
+        UPDATE   = 3'b010,
+        CLEAR    = 3'b011,
+        LOAD     = 3'b100
     } cont_state_t;
 
     cont_state_t state;
@@ -83,6 +93,15 @@ module CGL_controller #(
     logic [3:0]                fbwrite_zoom;
     logic                      fbwrite_complete;
     logic                      fbwrite_reset;
+
+    logic                      pat_reset;
+    logic [3:0]                pat_sel;
+    logic [$clog2(WIDTH)-1:0]  pat_wx;
+    logic [$clog2(HEIGHT)-1:0] pat_wy;
+    logic                      pat_we;
+    logic [PARALLELISM-1:0]    pat_out;
+    logic                      pat_ip;
+    logic                      pat_hp;
 
     CGL_board #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) board (
         .clk,
@@ -145,6 +164,26 @@ module CGL_controller #(
         .ddr3_write
     );
 
+    CGL_pattern_read #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) patrd (
+        .clk,
+        .reset(pat_reset),
+        .read(pat_read),
+        .sel(pat_sel),
+        .avail(pat_avail),
+        .wx(pat_wx),
+        .wy(pat_wy),
+        .we(pat_we),
+        .data_out(pat_out),
+        .read_in_progress(pat_ip),
+        .header_processing(pat_hp),
+        .ddr3_address(sd_address),
+        .ddr3_burstcount(sd_burstcount),
+        .ddr3_waitrequest(sd_waitrequest),
+        .ddr3_readdata(sd_readdata),
+        .ddr3_readdatavalid(sd_readdatavalid),
+        .ddr3_read(sd_read)
+    );
+
     always_ff @(posedge clk) begin
         if (reset) begin
             state <= CLEAR;
@@ -153,6 +192,8 @@ module CGL_controller #(
             clear_y <= 0;
 
             board_sel <= 0;
+
+            pat_sel <= 0;
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
@@ -189,6 +230,7 @@ module CGL_controller #(
         setup_reset = reset; // Keeping these separate just in case
         updater_reset = reset | state != UPDATE;
         fbwrite_reset = reset | state != FB_WRITE;
+        pat_reset = reset | state == CLEAR;
 
         if (~move_screen) begin
             cursor_left = left;
@@ -231,6 +273,8 @@ module CGL_controller #(
                     ns = FB_WRITE;
                 else if (run_setup)
                     ns = SETUP;
+                else if (pat_read)
+                    ns = LOAD;
                 else
                     ns = UPDATE;
             end
@@ -244,7 +288,7 @@ module CGL_controller #(
                 board_ry = 0;
 
                 if (clear_x + PARALLELISM >= WIDTH & clear_y + 1 >= HEIGHT)
-                    ns = SETUP;
+                    ns = LOAD;
                 else
                     ns = CLEAR;
             end
@@ -263,6 +307,20 @@ module CGL_controller #(
                     else
                         ns = UPDATE;
                 end else
+                    ns = FB_WRITE;
+            end
+
+            LOAD: begin
+                board_in = pat_out;
+                board_we = pat_we;
+                board_wx = pat_wx;
+                board_wy = pat_wy;
+                board_rx = '0;
+                board_ry = '0;
+
+                if (pat_ip | pat_hp)
+                    ns = LOAD;
+                else
                     ns = FB_WRITE;
             end
 
@@ -376,7 +434,7 @@ module CGL_controller_testbench ();
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------
-        repeat(130) @(posedge clk);
+        repeat(150) @(posedge clk);
 
 
         // Write initial board state ----------------------------------------------------------
