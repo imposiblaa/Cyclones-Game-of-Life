@@ -26,6 +26,7 @@ module CGL_controller #(
     input  logic move_screen,
     input  logic pat_read,
     output logic [3:0] pat_avail,
+    input  logic [3:0] pat_sel,
 
 	output logic [27:0]  ddr3_address, 
 	output logic [7:0]   ddr3_burstcount, 
@@ -39,7 +40,9 @@ module CGL_controller #(
     input  logic         sd_waitrequest,
     input  logic [31:0]  sd_readdata,
     input  logic         sd_readdatavalid,
-    output logic         sd_read
+    output logic         sd_read,
+
+    output logic [15:0]  pointer
 );
     typedef enum logic [2:0] {
         SETUP    = 3'b000,
@@ -95,7 +98,6 @@ module CGL_controller #(
     logic                      fbwrite_reset;
 
     logic                      pat_reset;
-    logic [3:0]                pat_sel;
     logic [$clog2(WIDTH)-1:0]  pat_wx;
     logic [$clog2(HEIGHT)-1:0] pat_wy;
     logic                      pat_we;
@@ -166,7 +168,7 @@ module CGL_controller #(
 
     CGL_pattern_read #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) patrd (
         .clk,
-        .reset(pat_reset),
+        .reset(reset),
         .read(pat_read),
         .sel(pat_sel),
         .avail(pat_avail),
@@ -181,7 +183,8 @@ module CGL_controller #(
         .ddr3_waitrequest(sd_waitrequest),
         .ddr3_readdata(sd_readdata),
         .ddr3_readdatavalid(sd_readdatavalid),
-        .ddr3_read(sd_read)
+        .ddr3_read(sd_read),
+        .pointer
     );
 
     always_ff @(posedge clk) begin
@@ -192,8 +195,6 @@ module CGL_controller #(
             clear_y <= 0;
 
             board_sel <= 0;
-
-            pat_sel <= 0;
 
             fbwrite_vx <= WIDTH/2;
             fbwrite_vy <= HEIGHT/2;
@@ -271,10 +272,10 @@ module CGL_controller #(
 
                 if ((setup_we | left | right | up | down | zoom_in | zoom_out) & ~SUPPRESS_UPDATES)
                     ns = FB_WRITE;
-                else if (run_setup)
-                    ns = SETUP;
                 else if (pat_read)
                     ns = LOAD;
+                else if (run_setup)
+                    ns = SETUP;
                 else
                     ns = UPDATE;
             end

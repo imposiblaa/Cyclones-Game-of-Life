@@ -8328,3 +8328,754 @@ do runsim.do CGL_controller soc
 # ** Note: $stop    : ../hdl/CGL_controller.sv(483)
 #    Time: 2081045 ns  Iteration: 1  Instance: /CGL_controller_testbench
 # Break in Module CGL_controller_testbench at ../hdl/CGL_controller.sv line 483
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:17:05 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 00:17:05 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:17:05 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 00:17:05 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:17:05 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 00:17:05 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 00:17:06 on Dec 13,2026, Elapsed time: 3:06:20
+# Errors: 0, Warnings: 5
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 00:17:06 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(135): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(142).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftdwaf6j".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftdwaf6j
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(180)
+#    Time: 5275 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 180
+add wave -position end  sim:/CGL_pattern_read_testbench/dut/pointer
+restart -f
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(142): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(135): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(142).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+run -all
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(180)
+#    Time: 5275 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 180
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:45:12 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 00:45:12 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:45:12 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 00:45:12 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:45:12 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 00:45:12 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 00:45:13 on Dec 13,2026, Elapsed time: 0:28:07
+# Errors: 0, Warnings: 12
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 00:45:13 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(136): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(143).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftcbeky6".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftcbeky6
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# Break key hit
+# Simulation stop requested.
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:47:36 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 00:47:36 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:47:37 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 00:47:37 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:47:37 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 00:47:37 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 00:47:37 on Dec 13,2026, Elapsed time: 0:02:24
+# Errors: 0, Warnings: 7
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 00:47:37 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(136): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(143).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftic7853".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftic7853
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(181)
+#    Time: 5275 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 181
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:48:36 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 00:48:36 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:48:36 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 00:48:36 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:48:36 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 00:48:36 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 00:48:37 on Dec 13,2026, Elapsed time: 0:01:00
+# Errors: 0, Warnings: 7
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 00:48:37 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(143): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(136): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(143).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlftmzxx0c".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftmzxx0c
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(181)
+#    Time: 5275 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 181
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:04:15 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# ** Error: (vlog-13069) ../hdl/CGL_pattern_read.sv(58): near "end": syntax error, unexpected end, expecting ';'.
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# End time: 01:04:15 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# ** Error: C:/intelFPGA/17.0/modelsim_ase/win32aloem/vlog failed.
+# Error in macro ./runsim.do line 27
+# C:/intelFPGA/17.0/modelsim_ase/win32aloem/vlog failed.
+#     while executing
+# "vlog "../hdl/*.sv""
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:04:30 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 01:04:31 on Dec 13,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:04:31 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 01:04:31 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:04:31 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 01:04:31 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 01:04:31 on Dec 13,2026, Elapsed time: 0:15:54
+# Errors: 4, Warnings: 7
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 01:04:32 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(137): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(144).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft5xnbsn".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft5xnbsn
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(182)
+#    Time: 5235 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 182
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:05:44 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 01:05:44 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:05:44 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 01:05:44 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:05:44 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 01:05:44 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 01:05:45 on Dec 13,2026, Elapsed time: 0:01:13
+# Errors: 0, Warnings: 7
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 01:05:45 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(144): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(137): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(144).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft88vmbe".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft88vmbe
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(182)
+#    Time: 5185 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 182
+do runsim.do CGL_pattern_read
+# CGL_pattern_read
+# CGL_pattern_read_testbench
+# else statement
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:08:21 on Dec 13,2026
+# vlog -reportprogress 300 ../hdl/CGL_board.sv ../hdl/CGL_controller.sv ../hdl/CGL_fbwrite.sv ../hdl/CGL_pattern_read.sv ../hdl/CGL_setup.sv ../hdl/CGL_updater.sv ../hdl/DE1_SoC.sv ../hdl/Framebuffer_Read.sv ../hdl/VGA_Controller.sv ../hdl/VGA_Timing.sv ../hdl/cell_next_state.sv ../hdl/edge_cache.sv ../hdl/input_edge.sv ../hdl/mux2_1.sv ../hdl/safe_input.sv ../hdl/seg7_Driver.sv 
+# -- Compiling module CGL_board
+# -- Compiling module CGL_board_testbench
+# -- Compiling module CGL_controller
+# -- Compiling module CGL_controller_testbench
+# -- Compiling module CGL_fbwrite
+# -- Compiling module CGL_fbwrite_testbench
+# -- Compiling module CGL_pattern_read
+# -- Compiling module CGL_pattern_read_testbench
+# -- Compiling module CGL_setup
+# -- Compiling module CGL_setup_testbench
+# -- Compiling module CGL_updater
+# -- Compiling module CGL_updater_testbench
+# -- Compiling module DE1_SoC
+# -- Compiling module DE1_SoC_testbench
+# -- Compiling module Framebuffer_Read
+# -- Compiling module Framebuffer_Read_testbench
+# -- Compiling module VGA_Controller
+# -- Compiling module VGA_Controller_testbench
+# -- Compiling module VGA_Timing
+# -- Compiling module VGA_Timing_testbench
+# -- Compiling module cell_next_state
+# -- Compiling module cell_next_state_testbench
+# -- Compiling module edge_cache
+# -- Compiling module input_edge
+# -- Compiling module input_edge_testbench
+# -- Compiling module mux2_1
+# -- Compiling module safe_input
+# -- Compiling module safe_input_testbench
+# -- Compiling module seg7_Driver
+# -- Compiling module seg7_Driver_testbench
+# 
+# Top level modules:
+# 	CGL_board_testbench
+# 	CGL_controller_testbench
+# 	CGL_fbwrite_testbench
+# 	CGL_pattern_read_testbench
+# 	CGL_setup_testbench
+# 	CGL_updater_testbench
+# 	DE1_SoC_testbench
+# 	Framebuffer_Read_testbench
+# 	VGA_Controller_testbench
+# 	VGA_Timing_testbench
+# 	cell_next_state_testbench
+# 	input_edge_testbench
+# 	safe_input_testbench
+# 	seg7_Driver_testbench
+# End time: 01:08:21 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:08:21 on Dec 13,2026
+# vlog -reportprogress 300 ../ip/FBLINE_FIFO.v 
+# -- Compiling module FBLINE_FIFO
+# 
+# Top level modules:
+# 	FBLINE_FIFO
+# End time: 01:08:21 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:08:21 on Dec 13,2026
+# vlog -reportprogress 300 ./stubs/CLOCK74_PLL.v 
+# -- Compiling module CLOCK74_PLL
+# 
+# Top level modules:
+# 	CLOCK74_PLL
+# End time: 01:08:21 on Dec 13,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 01:08:22 on Dec 13,2026, Elapsed time: 0:02:37
+# Errors: 0, Warnings: 7
+# vsim -voptargs=""+acc"" -t 1ps -lib work CGL_pattern_read_testbench 
+# Start time: 01:08:22 on Dec 13,2026
+# Loading sv_std.std
+# Loading work.CGL_pattern_read_testbench
+# Loading work.CGL_pattern_read
+# ** Warning: (vsim-3017) ../hdl/CGL_pattern_read.sv(146): [TFMPC] - Too few port connections. Expected 18, found 15.
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench/dut File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(146): [TFMPC] - Missing connection for port 'read_in_progress'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(146): [TFMPC] - Missing connection for port 'header_processing'.
+# ** Warning: (vsim-3722) ../hdl/CGL_pattern_read.sv(146): [TFMPC] - Missing connection for port 'pointer'.
+# ** Warning: (vsim-3839) ../hdl/CGL_pattern_read.sv(139): Variable '/CGL_pattern_read_testbench/ddr3_read', driven via a port connection, is multiply driven. See ../hdl/CGL_pattern_read.sv(146).
+#    Time: 0 ps  Iteration: 0  Instance: /CGL_pattern_read_testbench File: ../hdl/CGL_pattern_read.sv
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: cn  Hostname: CHIPPY  ProcessID: 11056
+#           Attempting to use alternate WLF file "./wlft6sbj5d".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft6sbj5d
+# .main_pane.wave.interior.cs.body.pw.wf
+# .main_pane.structure.interior.cs.body.struct
+# .main_pane.objects.interior.cs.body.tree
+# ** Note: $stop    : ../hdl/CGL_pattern_read.sv(184)
+#    Time: 5275 ps  Iteration: 1  Instance: /CGL_pattern_read_testbench
+# Break in Module CGL_pattern_read_testbench at ../hdl/CGL_pattern_read.sv line 184

@@ -1,6 +1,6 @@
 module DE1_SoC (
 	input  logic 		CLOCK_50,
-	output logic [6:0] 	HEX0, HEX1, HEX2, HEX3, HEX4, HEX5,
+	output logic [7:0] 	HEX0, HEX1, HEX2, HEX3, HEX4, HEX5,
     output logic [7:0] 	VGA_R, VGA_G, VGA_B,
 	output logic [9:0] 	LEDR,
     output logic 		VGA_CLK, VGA_SYNC_N, VGA_BLANK_N, VGA_VS, VGA_HS,
@@ -76,15 +76,18 @@ module DE1_SoC (
 	logic           move_screen;
 	logic           run_setup;
 	logic           pat_rd;
-	logic           pat_avail;
+	logic [3:0]     pat_avail;
 
 	logic [7:0]     fifo_usedw;
+
+	logic [15:0]    pointer;
 	// Default values, turns off the HEX displays
-	assign HEX1 = sdram1_data_address[13:7];
-	assign HEX2 = sdram1_data_address[20:14];
-	assign HEX3 = sdram1_data_address[27:21];
-	assign HEX4 = 7'b1111111;
-	assign HEX5 = fifo_usedw[7:1];
+	assign HEX0[7] = 0;
+	assign HEX1[7] = 1;
+	assign HEX2[7] = 0;
+	assign HEX3[7] = 0;
+	assign HEX4[7] = 0;
+	assign HEX5[7] = 0;
 
 	assign LEDR[0] = SW[0];
 	assign LEDR[9] = sdram1_data_waitrequest;
@@ -106,6 +109,12 @@ module DE1_SoC (
 	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
 
 	seg7_Driver avail (.out(HEX0[6:0]), .num_in(pat_avail));
+	seg7_Driver sel (.out(HEX1[6:0]), .num_in(SW[7:4]));
+
+	seg7_Driver d0 (.out(HEX2[6:0]), .num_in(pointer[3:0]));
+	seg7_Driver d1 (.out(HEX3[6:0]), .num_in(pointer[7:4]));
+	seg7_Driver d2 (.out(HEX4[6:0]), .num_in(pointer[11:8]));
+	seg7_Driver d3 (.out(HEX5[6:0]), .num_in(pointer[15:12]));
 
 	soc_system hps (
 		.hps_0_f2h_sdram0_clock_clk			(CLOCK_50),	
@@ -204,6 +213,9 @@ module DE1_SoC (
 		.zoom_in,
 		.zoom_out,
 		.move_screen,
+		.pat_avail,
+		.pat_sel(SW[7:4]),
+		.pat_read(pat_rd),
 		.ddr3_address(sdram0_data_address), 
 		.ddr3_burstcount(sdram0_data_burstcount), 
 		.ddr3_waitrequest(sdram0_data_waitrequest), 
@@ -215,7 +227,8 @@ module DE1_SoC (
         .sd_waitrequest(sdram2_data_waitrequest),
         .sd_readdata(sdram2_data_readdata),
         .sd_readdatavalid(sdram2_data_readdatavalid),
-        .sd_read(sdram2_data_read)
+        .sd_read(sdram2_data_read),
+		.pointer
 	);
 
 endmodule

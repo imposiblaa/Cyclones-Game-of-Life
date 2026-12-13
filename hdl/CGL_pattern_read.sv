@@ -3,7 +3,7 @@ module CGL_pattern_read #(
     parameter int HEIGHT,
 
     parameter int BUS_WIDTH,
-    parameter int START_ADDR = 20'h30000
+    parameter int START_ADDR = 20'hc0000
 ) (
     input  logic clk,
     input  logic reset,
@@ -18,6 +18,8 @@ module CGL_pattern_read #(
     output logic [BUS_WIDTH-1:0]      data_out,
     output logic                      read_in_progress,
     output logic                      header_processing,
+
+    output logic [15:0]               pointer,
 
     output logic [29:0]     ddr3_address,
     output logic [7:0]      ddr3_burstcount,
@@ -34,7 +36,8 @@ module CGL_pattern_read #(
 
     assign we = index < 4;
     assign data_out = word_buff[BUS_WIDTH-1:0];
-    assign header_processing = header_index <= avail;
+
+    assign pointer = pointers[sel][15:0];
 
     always_ff @(posedge clk) begin
         if (reset) begin
@@ -43,28 +46,33 @@ module CGL_pattern_read #(
             ddr3_read <= 0;
             wx <= 0;
             wy <= 0;
+            header_processing <= 1;
             header_index <= 0;
             avail <= -1;
         end else if (header_processing) begin
+
             if (header_index == 0) begin
                 ddr3_address <= START_ADDR + header_index;
                 ddr3_read <= 1;
+                header_index <= 1;
             end
 
             if (ddr3_readdatavalid) begin
-                ddr3_address <= START_ADDR + header_index + 1;
+                ddr3_address <= START_ADDR + header_index;
                 header_index <= header_index + 1;
 
-                if (header_index < avail)
+                if (header_index-1 < avail)
                     ddr3_read <= 1;
+                else
+                    header_processing <= 0;
 
-                if (header_index == 0) 
+                if (header_index == 1) 
                     avail <= ddr3_readdata[3:0];
                 else
-                    pointers[header_index - 1] <= ddr3_readdata[29:0];
+                    pointers[header_index - 2] <= ddr3_readdata;
             end
-            
-            if (ddr3_read & ~ddr3_waitrequest)
+
+            if (ddr3_read & ~ddr3_waitrequest & ~ddr3_readdatavalid)
                 ddr3_read <= 0;
 
         end else if (read_in_progress) begin
@@ -100,7 +108,7 @@ module CGL_pattern_read #(
 
             end
         end else begin
-            wx <= -8;
+            wx <= 0;
             wy <= 0;
         end
         if (read)

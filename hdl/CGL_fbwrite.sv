@@ -166,8 +166,8 @@ module CGL_fbwrite #(
         if (zoom >= CRIT_ZOOM) begin
             px_per_cell = 2**(zoom-CRIT_ZOOM);
 
-            rx = vx + (px_x - (RES_X - px_per_cell)/2) / (px_per_cell);
-            ry = vy + (px_y - (RES_Y - px_per_cell)/2) / (px_per_cell);
+            rx = vx + ((px_x - (RES_X - px_per_cell)/2) >> (zoom-CRIT_ZOOM));
+            ry = vy + ((px_y - (RES_Y - px_per_cell)/2) >> (zoom-CRIT_ZOOM));
         end else begin
             px_per_cell = 0;
             rx = 0;
