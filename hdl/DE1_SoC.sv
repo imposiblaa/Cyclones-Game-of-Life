@@ -105,7 +105,7 @@ module DE1_SoC (
 
 	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
 
-	seg7_Driver(.out(HEX0[6:0]), .num_in(pat_avail));
+	seg7_Driver avail (.out(HEX0[6:0]), .num_in(pat_avail));
 
 	soc_system hps (
 		.hps_0_f2h_sdram0_clock_clk			(CLOCK_50),	
@@ -122,6 +122,7 @@ module DE1_SoC (
 		.hps_0_f2h_sdram1_data_readdata		(sdram1_data_readdata),
 		.hps_0_f2h_sdram1_data_readdatavalid(sdram1_data_readdatavalid),
 		.hps_0_f2h_sdram1_data_read			(sdram1_data_read),
+		.hps_0_f2h_sdram2_clock_clk         (CLOCK_50),
 		.hps_0_f2h_sdram2_data_address		(sdram2_data_address),
 		.hps_0_f2h_sdram2_data_burstcount	(sdram2_data_burstcount),
 		.hps_0_f2h_sdram2_data_waitrequest	(sdram2_data_waitrequest),
@@ -208,7 +209,13 @@ module DE1_SoC (
 		.ddr3_waitrequest(sdram0_data_waitrequest), 
 		.ddr3_writedata(sdram0_data_writedata), 
 		.ddr3_byteenable(sdram0_data_byteenable), 
-		.ddr3_write(sdram0_data_write)
+		.ddr3_write(sdram0_data_write),
+        .sd_address(sdram2_data_address),
+        .sd_burstcount(sdram2_data_burstcount),
+        .sd_waitrequest(sdram2_data_waitrequest),
+        .sd_readdata(sdram2_data_readdata),
+        .sd_readdatavalid(sdram2_data_readdatavalid),
+        .sd_read(sdram2_data_read)
 	);
 
 endmodule

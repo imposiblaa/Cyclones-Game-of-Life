@@ -4,10 +4,6 @@ add wave -noupdate -divider Controller
 add wave -noupdate /CGL_controller_testbench/clk
 add wave -noupdate /CGL_controller_testbench/reset
 add wave -noupdate /CGL_controller_testbench/run_setup
-add wave -noupdate /CGL_controller_testbench/cursor_left
-add wave -noupdate /CGL_controller_testbench/cursor_right
-add wave -noupdate /CGL_controller_testbench/cursor_up
-add wave -noupdate /CGL_controller_testbench/cursor_down
 add wave -noupdate /CGL_controller_testbench/cell_toggle
 add wave -noupdate -radix unsigned /CGL_controller_testbench/dut/cx
 add wave -noupdate -radix unsigned /CGL_controller_testbench/dut/cy
@@ -35,8 +31,19 @@ add wave -noupdate -radix hexadecimal /CGL_controller_testbench/ddr3_writedata
 add wave -noupdate /CGL_controller_testbench/ddr3_write
 add wave -noupdate -divider Result
 add wave -noupdate -radix unsigned /CGL_controller_testbench/disp
+add wave -noupdate -divider Load
+add wave -noupdate /CGL_controller_testbench/dut/pat_wy
+add wave -noupdate /CGL_controller_testbench/dut/pat_wx
+add wave -noupdate /CGL_controller_testbench/dut/pat_we
+add wave -noupdate /CGL_controller_testbench/dut/pat_sel
+add wave -noupdate /CGL_controller_testbench/dut/pat_reset
+add wave -noupdate /CGL_controller_testbench/dut/pat_read
+add wave -noupdate /CGL_controller_testbench/dut/pat_out
+add wave -noupdate /CGL_controller_testbench/dut/pat_ip
+add wave -noupdate /CGL_controller_testbench/dut/pat_hp
+add wave -noupdate /CGL_controller_testbench/dut/pat_avail
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {9234858 ps} 0}
+WaveRestoreCursors {{Cursor 1} {1295000 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -52,4 +59,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {14232750 ps}
+WaveRestoreZoom {0 ps} {1751418 ps}

@@ -367,6 +367,13 @@ module CGL_controller_testbench ();
 	logic [15:0] 	            ddr3_byteenable; 
 	logic 			            ddr3_write;
 
+    logic [29:0]  sd_address;
+    logic [7:0]   sd_burstcount;
+    logic         sd_waitrequest;
+    logic [31:0]  sd_readdata;
+    logic         sd_readdatavalid;
+    logic         sd_read;
+
     // pulsar in the middle and a blinker in the corners
     logic [31:0] board [0:31] = '{
         32'b00010000000000000000000000000000,
@@ -420,7 +427,14 @@ module CGL_controller_testbench ();
         .ddr3_waitrequest,
         .ddr3_writedata,
         .ddr3_byteenable,
-        .ddr3_write);
+        .ddr3_write,
+        .sd_address,
+        .sd_burstcount,
+        .sd_waitrequest,
+        .sd_readdata,
+        .sd_readdatavalid,
+        .sd_read
+        );
 
     initial begin
         clk = 0;
@@ -430,7 +444,7 @@ module CGL_controller_testbench ();
     initial begin
         @(posedge clk);
         reset <= 1; run_setup <= 1; @(posedge clk);
-        left <= 0; right <= 0; up <= 0; down <= 0; ddr3_waitrequest <= 0; zoom_in <= 0; zoom_out <= 0; move_screen <= 0;
+        left <= 0; right <= 0; up <= 0; down <= 0; ddr3_waitrequest <= 0; zoom_in <= 0; zoom_out <= 0; move_screen <= 0; sd_waitrequest <= 0; sd_readdatavalid <= 1; sd_readdata <= 2;
         reset <= 0;
         
         // Wait for clear to finish -----------------------------------------------------------
