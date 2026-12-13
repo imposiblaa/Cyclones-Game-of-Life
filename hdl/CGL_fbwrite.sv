@@ -24,6 +24,8 @@ module CGL_fbwrite #(
     input  logic [BUS_WIDTH-1:0]        data_in             [2],
     input  logic [3:0]                  zoom,
     output logic                        complete,
+    input  logic                        show_colors,
+    input  logic                        hide_cursor, 
 
 	output logic [27:0] 	            ddr3_address, 
 	output logic [7:0] 	                ddr3_burstcount, 
@@ -149,9 +151,11 @@ module CGL_fbwrite #(
         ddr3_write = writes_left != 0 & ~complete;
 
         // Determine the color of the current cell depending on its new and old states
-        casez ({draw_cursor, data_in[1][old_rx % BUS_WIDTH], data_in[0][old_rx % BUS_WIDTH]})
+        casez ({draw_cursor & ~hide_cursor, data_in[1][old_rx % BUS_WIDTH], data_in[~show_colors][old_rx % BUS_WIDTH]})
             3'b1?1: px_newdata = 24'h9aff9a; // alive cell w/ cursor
             3'b1?0: px_newdata = 24'h2a5a2a; // dead cell w/ cursor
+            3'b11?: px_newdata = 24'h9aff9a; // alive cell w/ cursor
+            3'b10?: px_newdata = 24'h2a5a2a; // dead cell w/ cursor
             3'b000: px_newdata = 24'h000000; // dead cell
             3'b011: px_newdata = 24'hffffff; // alive cell
             3'b001: px_newdata = 24'h0000ff; // new birth

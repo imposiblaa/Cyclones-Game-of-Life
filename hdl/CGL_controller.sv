@@ -27,6 +27,8 @@ module CGL_controller #(
     input  logic pat_read,
     output logic [3:0] pat_avail,
     input  logic [3:0] pat_sel,
+    input  logic hide_cursor,
+    input  logic show_colors,
 
 	output logic [27:0]  ddr3_address, 
 	output logic [7:0]   ddr3_burstcount, 
@@ -163,7 +165,9 @@ module CGL_controller #(
         .ddr3_writedata,
         .ddr3_waitrequest,
         .ddr3_byteenable,
-        .ddr3_write
+        .ddr3_write,
+        .show_colors(show_colors & ~(run_setup)),
+        .hide_cursor
     );
 
     CGL_pattern_read #(.WIDTH(WIDTH), .HEIGHT(HEIGHT), .BUS_WIDTH(PARALLELISM)) patrd (

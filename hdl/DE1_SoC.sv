@@ -74,6 +74,8 @@ module DE1_SoC (
 	logic           zoom_in;
 	logic           zoom_out;
 	logic           move_screen;
+	logic           show_colors;
+	logic           hide_cursor;
 	logic           run_setup;
 	logic           pat_rd;
 	logic [3:0]     pat_avail;
@@ -106,7 +108,9 @@ module DE1_SoC (
 	safe_input mvsc (.clk(CLOCK_50), .in(~GPIO_0[35]), .out(move_screen));
 	input_edge prd (.clk(CLOCK_50), .in(SW[3]), .out(pat_rd));
 
-	safe_input runsetup (.clk(CLOCK_50), .in(SW[1]), .out(run_setup));
+	safe_input runsetup (.clk(CLOCK_50), .in(SW[0]), .out(run_setup));
+	safe_input chide (.clk(CLOCK_50), .in(SW[1]), .out(hide_cursor));
+	safe_input colorshow (.clk(CLOCK_50), .in(SW[2]), .out(show_colors));
 
 	seg7_Driver avail (.out(HEX0[6:0]), .num_in(pat_avail));
 	seg7_Driver sel (.out(HEX1[6:0]), .num_in(SW[7:4]));
@@ -228,7 +232,9 @@ module DE1_SoC (
         .sd_readdata(sdram2_data_readdata),
         .sd_readdatavalid(sdram2_data_readdatavalid),
         .sd_read(sdram2_data_read),
-		.pointer
+		.pointer,
+		.show_colors,
+		.hide_cursor
 	);
 
 endmodule
