@@ -30,9 +30,9 @@ module CGL_pattern_read #(
 
     always_ff @(posedge clk) begin
         if (reset) begin
-            index <= 0;
+            index <= 4;
             ddr3_burstcount <= 1;
-            wx <= 0;
+            wx <= -8;
             wy <= 0;
         end else if (read_in_progress) begin
             word_buff <= word_buff >> 8;
@@ -57,7 +57,7 @@ module CGL_pattern_read #(
                 we <= 0;
                 ddr3_read <= 1;
                 index <= index + 1;
-                ddr3_address <= START_ADDR + ((WIDTH * wy) + wx)/32;
+                ddr3_address <= START_ADDR + ((WIDTH * wy) + $clog2(WIDTH)'(wx + 8))/32;
 
             end else begin
 
@@ -71,6 +71,8 @@ module CGL_pattern_read #(
 
             end
         end else begin
+            wx <= -8;
+            wy <= 0;
             if (read)
                 read_in_progress <= 1;
         end
@@ -78,3 +80,68 @@ module CGL_pattern_read #(
 endmodule
 
 
+module CGL_pattern_read_testbench ();
+
+    logic clk;
+    logic reset;
+
+    logic read;
+    logic [3:0] sel;
+
+    logic [3:0] avail;
+    logic [$clog2(64)-1:0] wx;
+    logic [$clog2(32)-1:0] wy;
+    logic                      we;
+    logic                      data_out;
+
+    logic [27:0]     ddr3_address;
+    logic [7:0]      ddr3_burstcount;
+    logic            ddr3_waitrequest;
+    logic [31:0]    ddr3_readdata;
+    logic            ddr3_readdatavalid;
+    logic            ddr3_read;
+
+
+    CGL_pattern_read #(
+        .WIDTH(64),
+        .HEIGHT(32),
+        .BUS_WIDTH(8)
+    ) dut (
+        .clk,
+        .reset,
+        .read,
+        .sel,
+        .avail,
+        .wx,
+        .wy,
+        .we,
+        .data_out,
+        .ddr3_address,
+        .ddr3_burstcount,
+        .ddr3_waitrequest,
+        .ddr3_readdata,
+        .ddr3_readdatavalid,
+        .ddr3_read
+    );
+
+
+    initial begin
+        clk = 0;
+        forever #5 clk <= ~clk;
+    end
+
+    initial begin
+        @(posedge clk);
+        reset <= 1; @(posedge clk);
+        reset <= 0; read <= 1; @(posedge clk);
+        read <= 0; @(posedge clk);
+    end
+
+    always_ff @(posedge clk) begin
+        ddr3_waitrequest <= ~ddr3_read;
+        ddr3_readdatavalid <= ~ddr3_waitrequest;
+
+        if (~reset & ~read & ~CGL_pattern_read_testbench.dut.read_in_progress)
+            $stop;
+    end
+endmodule
