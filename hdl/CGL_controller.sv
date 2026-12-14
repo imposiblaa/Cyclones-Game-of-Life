@@ -10,7 +10,25 @@ module CGL_controller #(
 
     parameter SUPPRESS_UPDATES = 0,
 
-    parameter int INITIAL_ZOOM = 6
+    parameter int INITIAL_ZOOM = 6,
+
+    parameter int SPEEDS [15] = '{
+        50000000,
+        25000000,
+        10000000,
+        5000000,
+        2500000,
+        1000000,
+        500000,
+        0,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+    }
 ) (
     input  logic clk,
     input  logic reset,
@@ -51,11 +69,16 @@ module CGL_controller #(
         FB_WRITE = 3'b001,
         UPDATE   = 3'b010,
         CLEAR    = 3'b011,
-        LOAD     = 3'b100
+        LOAD     = 3'b100,
+        WAIT     = 3'b101
     } cont_state_t;
 
     cont_state_t state;
     cont_state_t ns;
+
+    logic                      do_update;
+    logic [$clog2(50000000)-1:0]   update_counter;
+    logic [3:0]                speed;
 
     logic [PARALLELISM+1:0]    board_out;
     logic [PARALLELISM-1:0]    board_full_out [2];
@@ -191,6 +214,7 @@ module CGL_controller #(
         .pointer
     );
 
+    assign speed = pat_sel;
     always_ff @(posedge clk) begin
         if (reset) begin
             state <= CLEAR;
@@ -228,6 +252,25 @@ module CGL_controller #(
                     end
                 end
             end
+
+            if (speed == 0) begin
+                do_update <= 0;
+            end else if (update_counter < SPEEDS[speed-1]) begin
+                if (speed > 8) begin
+
+                    if (state == UPDATE & updater_complete)
+                        update_counter <= update_counter + 1;
+
+                    do_update <= 1;
+                end else begin
+                    update_counter <= update_counter + 1;
+                    do_update <= 0;
+                end
+
+            end else begin
+                update_counter <= 0;
+                do_update <= 1;
+            end
         end
     end
 
@@ -259,11 +302,14 @@ module CGL_controller #(
                 board_ry = updater_ry;
                 
                 if (updater_complete)
-                    ns = FB_WRITE;
+                    if (update_counter == 0 | speed < 9)
+                        ns = FB_WRITE;
+                    else
+                        ns = WAIT;
                 else 
                     ns = UPDATE;
 
-                if (run_setup) ns = SETUP;
+                if (run_setup) ns = FB_WRITE;
             end
 
             SETUP: begin
@@ -281,7 +327,7 @@ module CGL_controller #(
                 else if (run_setup)
                     ns = SETUP;
                 else
-                    ns = UPDATE;
+                    ns = FB_WRITE;
             end
 
             CLEAR: begin
@@ -310,7 +356,7 @@ module CGL_controller #(
                     if (run_setup)
                         ns = SETUP;
                     else
-                        ns = UPDATE;
+                        ns = WAIT;
                 end else
                     ns = FB_WRITE;
             end
@@ -327,6 +373,22 @@ module CGL_controller #(
                     ns = LOAD;
                 else
                     ns = FB_WRITE;
+            end
+
+            WAIT: begin
+                board_in = 0;
+                board_we = 0;
+                board_wx = 0;
+                board_wy = 0;
+                board_rx = 0;
+                board_ry = 0;
+
+                if (run_setup)
+                    ns = SETUP;
+                else if (do_update | cell_toggle)
+                    ns = UPDATE;
+                else
+                    ns = WAIT;
             end
 
             default: begin
